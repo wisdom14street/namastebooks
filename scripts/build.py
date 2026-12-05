@@ -310,7 +310,7 @@ def _card(x, eager=False):
     ph = (f'<div class="ph" style="--c:{AISLES[x["aisle"]][4]}">{ph_html(x)}</div>' if x['noimg'] else
           f'<div class="ph"><img {"fetchpriority=\"high\" " if eager else "loading=\"lazy\" "}decoding="async" src="{img(u,400)}" srcset="{srcset(u,(200,300,400,600))}" sizes="(min-width:1050px) 23vw,(min-width:700px) 31vw,47vw" alt="{E(product_alt(x, u, x["dtitle"]))}" width="400" height="400"></div>')
     return (f'<a class="card" href="/products/{x["handle"]}/">{ph}'
-            f'<div class="meta"><span class="tag" style="--c:{AISLES[x["aisle"]][4]}">{E(tag_of(x))}</span><h3>{E(x["ctitle"])}</h3><p class="price">{pre}{money(x["price"])}</p>{"<p class=\"pk\">Pickup today</p>" if x["pickup"] and getattr(C, "CARD_PICKUP", False) else ""}</div></a>')
+            f'<div class="meta">{"<span class=\"tag\" style=\"--c:" + AISLES[x["aisle"]][4] + "\">" + E(tag_of(x)) + "</span>" if tag_of(x) else ""}<h3>{E(x["ctitle"])}</h3><p class="price">{pre}{money(x["price"])}</p>{"<p class=\"pk\">Pickup today</p>" if x["pickup"] and getattr(C, "CARD_PICKUP", False) else ""}</div></a>')
 PH_LABEL = getattr(C, 'PH_LABEL', 'Photo coming soon')
 def ph_lines(x): return C.PH_LINES(x) if hasattr(C, 'PH_LINES') else [(x['ctitle'], 't1'), (tag_of(x), 't2')]
 def ph_html(x): return PR.placeholder(ph_lines(x), getattr(C, 'PH_CLASS', ''), PH_LABEL)
