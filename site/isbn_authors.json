@@ -3,16 +3,24 @@
   "what": "ISBN -> author for books whose title carries no usable author. Used by site/catalog_cleanup.py; the build makes NO API calls.",
   "status": "ok = used by the build; review = looked up but questionable, NOT used (author line hidden) until a person approves it by changing status to ok; unresolved = no match yet (author line hidden).",
   "refresh": "python3 scripts/refresh_isbn_authors.py  (manual; Google Books then Open Library; never run in deploy)",
-  "generated": "2026-12-05"
+  "generated": "2026-12-05",
+  "last_google_pass": "2026-12-05"
  },
  "authors": {
   "0866902511": {
-   "author": "Astric Numeric Service",
-   "source": "open_library",
+   "author": "Astro Numeric Service Staff",
+   "source": "google_books",
    "status": "review",
    "checked": "2026-12-05",
    "title": "AFA Tables of Houses: Koch System",
-   "review_reason": "organisation/publisher-like name"
+   "review_reason": "organisation/publisher-like name",
+   "google_checked": "2026-12-05",
+   "google_books_author": "Astro Numeric Service Staff",
+   "previous": {
+    "author": "Astric Numeric Service",
+    "source": "open_library"
+   },
+   "google_books_result": "updated_still_review"
   },
   "0911662138": {
    "author": "M. C",
@@ -20,12 +28,15 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "Light on the Path",
-   "review_reason": "initials only"
+   "review_reason": "initials only",
+   "google_checked": "2026-12-05",
+   "google_books_result": "no_match"
   },
   "0911662529": {
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -35,6 +46,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -53,12 +65,15 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "The Dayspring of Douth",
-   "review_reason": "initials only"
+   "review_reason": "initials only",
+   "google_checked": "2026-12-05",
+   "google_books_result": "no_match"
   },
   "0914955187": {
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -68,6 +83,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -112,6 +128,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -121,6 +138,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -158,6 +176,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -181,6 +200,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -204,6 +224,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -255,6 +276,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -275,115 +297,130 @@
    "title": "Ancestral Energy Healing: A Guidebook by Shelley A. Kaehr, Ph.D. (foreword by Cyndi Dale)"
   },
   "9780738778037": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Llewellyn",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Astrological Calendar"
+   "title": "Llewellyn's 2027 Astrological Calendar",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778068": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "LLEWELLYN. LLEWELLYN",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Astrological Pocket Planner: Daily Ephemeris & Aspectarian 2026-2028"
+   "title": "Llewellyn's 2027 Astrological Pocket Planner: Daily Ephemeris & Aspectarian 2026-2028",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778075": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "LLEWELLYN. BELLUOMINI LLEWELLYN (PAULA.)",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Daily Planetary Guide: Complete Astrology At-A-Glance"
+   "title": "Llewellyn's 2027 Daily Planetary Guide: Complete Astrology At-A-Glance",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778129": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Llewellyn",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Magical Mystical Cats Calendar"
+   "title": "Llewellyn's 2027 Magical Mystical Cats Calendar",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778174": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Llewellyn",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Tarot Calendar: Insights, Spreads & Tips"
+   "title": "Llewellyn's 2027 Tarot Calendar: Insights, Spreads & Tips",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778181": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Llewellyn",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Witches' Calendar"
+   "title": "Llewellyn's 2027 Witches' Calendar",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778198": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Llewellyn",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Witches' Companion: Community Connection Belonging"
+   "title": "Llewellyn's 2027 Witches' Companion: Community Connection Belonging",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778204": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "LLEWELLYN. GATSON LLEWELLYN (MAJORIE.)",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Witches' Datebook"
+   "title": "Llewellyn's 2027 Witches' Datebook",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738778211": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Llewellyn",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Llewellyn's 2027 Witches' Spell-A-Day Almanac"
+   "title": "Llewellyn's 2027 Witches' Spell-A-Day Almanac",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9780738779195": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Paolo Barbieri",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Alice in Wonderland Oracle"
   },
   "9780744085440": {
-   "author": "DK Publishing, Rageh Omaar",
+   "author": "Rageh Omaar",
    "source": "open_library",
    "status": "review",
    "checked": "2026-12-05",
    "title": "The Islam Book",
-   "review_reason": "publisher plus author (DK Publishing, Rageh Omaar)"
+   "google_checked": "2026-12-05",
+   "google_books_author": "DORLING KINDERSLEY",
+   "previous": {
+    "author": "DK Publishing, Rageh Omaar",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "publisher plus author (DK Publishing, Rageh Omaar)"
+   },
+   "google_books_result": "left_as_review_publisher",
+   "review_reason": "Google Books returned the publisher (Dorling Kindersley); Rageh Omaar is the named contributor, kept for review"
   },
   "9780756633936": {
-   "author": "DK Publishing",
-   "source": "open_library",
+   "author": "DK",
+   "source": "google_books",
    "status": "review",
    "checked": "2026-12-05",
    "title": "Signs & Symbols: HC An Illustrated Guide to Their Origins and Meanings by DK (Miranda Bruc",
-   "review_reason": "publisher listed as author (DK Publishing)"
+   "review_reason": "publisher listed as author (DK Publishing)",
+   "google_checked": "2026-12-05",
+   "google_books_author": "DK",
+   "previous": {
+    "author": "DK Publishing",
+    "source": "open_library"
+   },
+   "google_books_result": "updated_still_review"
   },
   "9780764355585": {
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -411,12 +448,20 @@
    "title": "Buddhism: The Religion of No-Religion"
   },
   "9780807020562": {
-   "author": "Ha Nhat, Thich Nhat Hanh, Plum Village Community Engaged Buddhism",
-   "source": "open_library",
-   "status": "review",
+   "author": "Thich Nhat Hanh",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Blooming of a Lotus: Essential Guided Meditations for Mindfulness, Healing, and Transforma",
-   "review_reason": "garbled credits (\"Ha Nhat\", community name)"
+   "google_checked": "2026-12-05",
+   "google_books_author": "Thich Nhat Hanh",
+   "previous": {
+    "author": "Ha Nhat, Thich Nhat Hanh, Plum Village Community Engaged Buddhism",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "garbled credits (\"Ha Nhat\", community name)"
+   },
+   "google_books_result": "corrected_to_ok"
   },
   "9780835606677": {
    "author": "Bobby Lake-Thom",
@@ -443,6 +488,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -466,6 +512,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -482,6 +529,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -498,6 +546,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -539,11 +588,9 @@
    "title": "Mind Over Matter: Reflections on Buddhism in the West"
   },
   "9780898003611": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Tarthang Tulku",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Time, Space, and Knowledge: A New Vision of Reality"
   },
@@ -562,11 +609,9 @@
    "title": "Ayurvedic Healing: A Comprehensive Guide by Dr. David Frawley (Pandit Vamadeva Shastri)"
   },
   "9780940676428": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Edward Tarabilda, Orion Hawthorne",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Doorways to Awakening"
   },
@@ -585,11 +630,9 @@
    "title": "Universal Yoga: The Bhagavad Gita for Modern Times- Prem Prakash"
   },
   "9780941524223": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Sri Aurobindo, Mother, The Mother",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Living Within: Yoga Approach to Psychological Health & Growth"
   },
@@ -601,11 +644,9 @@
    "title": "Gua Sha: (SPO) A Complete Self-treatment Guide"
   },
   "9780961976392": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Steven Rosen",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Bhakti-Yoga in Business: The Spiritual Journey of Dr. N. D. Desai"
   },
@@ -627,6 +668,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -636,26 +678,23 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
    "title": "Psychology of Astro*Carto*Graphy by Jim Lewis (Author), Kenneth Irving"
   },
   "9780984627165": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Born I",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Lyrical Dharma: Hip-Hop as Mindfulness by Born I (Author), Ofosu Jones-Quartey"
   },
   "9780996022927": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "David Alvey",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Power Om"
   },
@@ -677,6 +716,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -725,11 +765,9 @@
    "title": "Tarot for Light Seers: A Journey Through the Symbols, Messages, & Secrets of the Cards"
   },
   "9781401998585": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Sean Collyns",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Your Soul Is the Source of Your Power"
   },
@@ -762,20 +800,36 @@
    "title": "The Illustrated Mahabharata: The Definitive Guide to India's Greatest Epic"
   },
   "9781465497680": {
-   "author": "DK Publishing",
-   "source": "open_library",
+   "author": "DK",
+   "source": "google_books",
    "status": "review",
    "checked": "2026-12-05",
    "title": "Signos y simbolos (Signs and Symbols): Guia ilustrada de su origen y significado",
-   "review_reason": "publisher listed as author (DK Publishing)"
+   "review_reason": "publisher listed as author (DK Publishing)",
+   "google_checked": "2026-12-05",
+   "google_books_author": "DK",
+   "previous": {
+    "author": "DK Publishing",
+    "source": "open_library"
+   },
+   "google_books_result": "updated_still_review"
   },
   "9781507204290": {
-   "author": "Adams Media Editors, Arnie Kozak",
-   "source": "open_library",
-   "status": "review",
+   "author": "Arnie Kozak",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Buddhism 101: From Karma to the Four Noble Truths, Your Guide to Understanding the Princip",
-   "review_reason": "organisation/publisher-like name"
+   "google_checked": "2026-12-05",
+   "google_books_author": "Arnie Kozak, Arnold Kozak",
+   "previous": {
+    "author": "Adams Media Editors, Arnie Kozak",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "organisation/publisher-like name"
+   },
+   "google_books_result": "corrected_to_ok",
+   "note": "tidied from Google Books \"Arnie Kozak, Arnold Kozak\" (same person)"
   },
   "9781559394048": {
    "author": "Anam Thubten, Sharon Roe",
@@ -820,17 +874,26 @@
    "title": "Tibetan Book of the Dead: The Great Liberation through Hearing in the Bardo by Francesca F"
   },
   "9781571746894": {
-   "author": "Azima Melita Kolin",
-   "source": "open_library",
-   "status": "review",
+   "author": "Jalāl al-Dīn Rūmī (Maulana)",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Rumi’s Little Book of Life: The Garden of the Soul, the Heart, and the Spirit by Jalāl ad‑",
-   "review_reason": "translator listed instead of Rumi"
+   "google_checked": "2026-12-05",
+   "google_books_author": "Jalāl al-Dīn Rūmī (Maulana)",
+   "previous": {
+    "author": "Azima Melita Kolin",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "translator listed instead of Rumi"
+   },
+   "google_books_result": "corrected_to_ok"
   },
   "9781571747914": {
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -893,29 +956,24 @@
    "title": "Tarot Disassembled Guidebook: Deconstructing the Symbols of the Major and Minor Arcana by "
   },
   "9781578638949": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Lori Lytle",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Tarot for Introverts and Empaths: Support and Nurture Your Nature by Lori Lytle (Author), "
   },
   "9781578639427": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "The Editors of Weiser Books",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "Ankh: The Shape of Life (The Sacred Talisman Series) by The Editors of Weiser Books (Autho"
+   "title": "Ankh: The Shape of Life (The Sacred Talisman Series) by The Editors of Weiser Books (Autho",
+   "review_reason": "auto-flagged: publisher/organisation, initials, non-Latin, or many names"
   },
   "9781580911665": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Joy Gardner",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Vibrational Healing Through the Chakras"
   },
@@ -930,6 +988,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -939,6 +998,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -948,6 +1008,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -992,6 +1053,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1050,6 +1112,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1084,11 +1147,9 @@
    "title": "Letters from the Yoga Masters: Teachings Revealed through Correspondence by Marion (Mugs) "
   },
   "9781625241078": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "George Breed",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Jesus and Lao Tzu: Adventures with the Tao Te Ching"
   },
@@ -1107,18 +1168,19 @@
    "title": "Moon Spells for Beginners: A Guide to Moon Magic, Lunar Phases, and Essential Spells & Rit"
   },
   "9781639522859": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Christian Art Gifts",
+   "source": "google_books",
+   "status": "review",
    "checked": "2026-12-05",
-   "title": "KJV Holy Bible, Gift Edition King James Version, Faux Leather Flexible Cover, Blossom Pink"
+   "title": "KJV Holy Bible, Gift Edition King James Version, Faux Leather Flexible Cover, Blossom Pink",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
   },
   "9781642970258": {
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1146,19 +1208,25 @@
    "title": "Psychedelic Cannabis: Therapeutic Methods and Unique Blends to Treat Trauma and Transform "
   },
   "9781644115459": {
-   "author": "Susan J. Wright, Perkins, John",
-   "source": "open_library",
-   "status": "review",
+   "author": "Susan J. Wright",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Chakras en la practica chamanica: Ocho etapas de sanacion y transformacion By y Susan J. W",
-   "review_reason": "garbled name (\"Perkins, John\")"
+   "google_checked": "2026-12-05",
+   "google_books_author": "Susan J. Wright",
+   "previous": {
+    "author": "Susan J. Wright, Perkins, John",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "garbled name (\"Perkins, John\")"
+   },
+   "google_books_result": "corrected_to_ok"
   },
   "9781644118689": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Gregory Shushan",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Near‑Death Experience in Ancient Civilizations: The Origins of the World’s Afterlife Belie"
   },
@@ -1173,6 +1241,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1200,20 +1269,16 @@
    "title": "A Heart as Wide as the World: Stories on the Path of Lovingkindness"
   },
   "9781645473633": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Saigyo",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Blossom Awakening: The Life and Poetry of Wandering Monk Saigyo by Saigyo (Author), Peter "
   },
   "9781645473718": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Longchenpa, Khangsar Tenpa'i Wangchuk",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Precious Treasury of the Dharmadhatu: Khangsar Tenpai Wangchuks Collected Works by Longche"
   },
@@ -1221,6 +1286,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1230,6 +1296,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1239,6 +1306,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1259,11 +1327,9 @@
    "title": "Magic of Believing (Original Classic Edition)"
   },
   "9781785357350": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Frans Stiene",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Reiki Insights"
   },
@@ -1273,7 +1339,9 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "Endless Apocalypse Short Stories (Gothic Fantasy Series)",
-   "review_reason": "anthology; editors/contributors unclear"
+   "review_reason": "anthology; editors/contributors unclear",
+   "google_checked": "2026-12-05",
+   "google_books_result": "no_match"
   },
   "9781788173476": {
    "author": "Kyle Gray",
@@ -1297,21 +1365,29 @@
    "title": "Egyptian Myths & Legends Tales of Heroes, Gods & Monsters By r J.K. Jackson"
   },
   "9781835627914": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
-   "checked": "2026-12-05",
-   "title": "Odysseus (Myths, Gods, & Immortals) New & Ancient Greek Tales"
-  },
-  "9781838576370": {
-   "author": "孙武 (Sun Tzu)",
-   "source": "open_library",
+   "author": "Flame Tree Studio (Literature and Science)",
+   "source": "google_books",
    "status": "review",
    "checked": "2026-12-05",
+   "title": "Odysseus (Myths, Gods, & Immortals) New & Ancient Greek Tales",
+   "review_reason": "publisher, imprint, or garbled publisher-staff name from Google Books; not used until reviewed",
+   "demoted_from": "ok"
+  },
+  "9781838576370": {
+   "author": "Sun Tzu",
+   "source": "google_books",
+   "status": "ok",
+   "checked": "2026-12-05",
    "title": "Art of War: Gilded Pocket Edition (Arcturus Ornate Classics) by Sun Tzu (translated by Lio",
-   "review_reason": "non-Latin characters"
+   "google_checked": "2026-12-05",
+   "google_books_author": "Sun Tzu",
+   "previous": {
+    "author": "孙武 (Sun Tzu)",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "non-Latin characters"
+   },
+   "google_books_result": "corrected_to_ok"
   },
   "9781844090839": {
    "author": "Dawn Nelson",
@@ -1347,7 +1423,10 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "A Course in Miracles: Combined Volume by Helen Schucman (Foundation for Inner Peace)",
-   "review_reason": "organisation, not the byline (ACIM)"
+   "review_reason": "organisation, not the byline (ACIM)",
+   "google_checked": "2026-12-05",
+   "google_books_author": "Foundation for Inner Peace",
+   "google_books_result": "confirmed"
   },
   "9781883360252": {
    "author": "Foundation for Inner Peace",
@@ -1355,15 +1434,27 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "A Course in Miracles: Combined Volume by Helen Schucman (Foundation for Inner Peace)",
-   "review_reason": "organisation, not the book's byline (A Course in Miracles is by Helen Schucman / FIP)"
+   "review_reason": "organisation, not the book's byline (A Course in Miracles is by Helen Schucman / FIP)",
+   "google_checked": "2026-12-05",
+   "google_books_author": "Foundation for Inner Peace",
+   "google_books_result": "confirmed"
   },
   "9781883360269": {
-   "author": "Foundation For Inner Peace",
-   "source": "open_library",
-   "status": "review",
+   "author": "Helen Schucman",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "A Course in Miracles: Combined Volume by Foundation for Inner Peace (original text by Hele",
-   "review_reason": "organisation, not the byline (ACIM)"
+   "google_checked": "2026-12-05",
+   "google_books_author": "Helen Schucman, Scribe",
+   "previous": {
+    "author": "Foundation For Inner Peace",
+    "source": "open_library",
+    "status": "review",
+    "review_reason": "organisation, not the byline (ACIM)"
+   },
+   "google_books_result": "corrected_to_ok",
+   "note": "tidied from Google Books \"Helen Schucman, Scribe\""
   },
   "9781888375916": {
    "author": "Thích Nhất Hạnh",
@@ -1383,6 +1474,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1396,11 +1488,9 @@
    "title": "Spiritus Mundi Writings Borne From The Occult"
   },
   "9781922468482": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Lorraine Anderson",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "2027 Seasons of the Witch Wall Calendar"
   },
@@ -1412,11 +1502,9 @@
    "title": "Altar Within: A Devotional Guide to Liberation, Revised 2nd Edition"
   },
   "9781931412186": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Linda Sonntag",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Bedside Kama Sutra Kit"
   },
@@ -1431,6 +1519,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1447,6 +1536,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1509,11 +1599,9 @@
    "title": "Soul Growth Astrology: A Workbook for Realizing Your Heart’s True Desires by Molly McCord "
   },
   "9781952692338": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Thich Nhat Hanh",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Bodhisattva Path: Commentary on the Vimalakirti and Ugrapariprccha Sutras BY Thich Nhat Ha"
   },
@@ -1523,7 +1611,10 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "The Bhagavad Gita: A New Translation",
-   "review_reason": "unsure translator vs. author"
+   "review_reason": "unsure translator vs. author",
+   "google_checked": "2026-12-05",
+   "google_books_author": "Tatjana Burzanovic",
+   "google_books_result": "confirmed"
   },
   "9781959883968": {
    "author": "Frater Barrabbas",
@@ -1536,6 +1627,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1552,6 +1644,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1561,6 +1654,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1570,6 +1664,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1579,6 +1674,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1592,20 +1688,16 @@
    "title": "Meditaciones de Marco Aurelio (Spanish Edition)- Marco Aurelio"
   },
   "9788418531071": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "Paige Vanderbeck",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "Brujeria verde: Descubre la magia de las plantas, hierbas, cristales y mas"
   },
   "9788419685605": {
-   "author": "",
-   "status": "unresolved",
-   "tried": [
-    "open_library"
-   ],
+   "author": "EMILIO. CARRILLO",
+   "source": "google_books",
+   "status": "ok",
    "checked": "2026-12-05",
    "title": "La Sabiduria Y El Significado Profundo de las Ensenanzas de Jesus de Nazaret"
   },
@@ -1613,6 +1705,7 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
@@ -1631,7 +1724,9 @@
    "status": "review",
    "checked": "2026-12-05",
    "title": "A History of Horror, Fear, and the Uncanny",
-   "review_reason": "publisher listed as author (DK Publishing)"
+   "review_reason": "publisher listed as author (DK Publishing)",
+   "google_checked": "2026-12-05",
+   "google_books_result": "no_match"
   },
   "9798887621067": {
    "author": "Rumi, Muhammad Ali Mojaradi",
@@ -1658,10 +1753,93 @@
    "author": "",
    "status": "unresolved",
    "tried": [
+    "google_books",
     "open_library"
    ],
    "checked": "2026-12-05",
    "title": "Yin Yoga & Meditation by Sagel Urlacher (Author)"
+  }
+ },
+ "by_handle": {
+  "27-lunar-calendar-dedicated-to-the-goddess-in-her-many-guises-2027": {
+   "author": "Nancy Passmore",
+   "source": "google_books_title",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "27 Lunar Calendar: Dedicated To The Goddess In Her Many Guises 2027",
+   "similarity": 1.0,
+   "review_reason": "multiple Google Books authors at >=0.75 title similarity"
+  },
+  "abstracts-and-bibliography-of-articles-on-yoga-from-kaivalydhama": {
+   "author": "Mukund Vinayak Bhole",
+   "source": "google_books_title",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Abstracts and Bibliography of Articles on Yoga From Kaivalydhama",
+   "similarity": 0.992,
+   "review_reason": "multiple Google Books authors at >=0.75 title similarity"
+  },
+  "diploma-in-yoga-education": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "google_books_title"
+   ],
+   "checked": "2026-12-05",
+   "title": "Diploma in Yoga Education"
+  },
+  "ganga-safari": {
+   "author": "Mahāmāyā Devī Dāsī",
+   "source": "google_books_title",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Ganga Safari",
+   "similarity": 1.0,
+   "review_reason": "short title; title-only match kept for review"
+  },
+  "hindu-deities-saints": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "google_books_title"
+   ],
+   "checked": "2026-12-05",
+   "title": "Hindu deities & saints"
+  },
+  "life-in-time-space-how-you-got-here-and-what-to-do-about-it": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "google_books_title"
+   ],
+   "checked": "2026-12-05",
+   "title": "LIFE IN TIME-SPACE How You Got Here and What to Do About It"
+  },
+  "mata-amritanandamayi-a-biography": {
+   "author": "Swamini Krishnamrita Prana",
+   "source": "google_books_title",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Mata Amritanandamayi: A Biography",
+   "similarity": 1.0
+  },
+  "the-13-virtues-of-benjamin-franklin": {
+   "author": "Henry Oculus",
+   "source": "google_books_title",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "The 13 Virtues of Benjamin Franklin",
+   "similarity": 0.912,
+   "review_reason": "title-only match (no ISBN); author not confirmed, kept for review",
+   "previous_status": "ok"
+  },
+  "the-other-side-of-nothing-the-zen-ethics-of-time-space-and-being": {
+   "author": "Brad Warner",
+   "source": "google_books_title",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Other Side of Nothing: The Zen Ethics of Time, Space, and Being",
+   "similarity": 1.0
   }
  }
 }

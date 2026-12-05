@@ -69,7 +69,7 @@ def category(p):
                          'publisher': publisher_name(p.get('vendor', '')), 'lang': 'es' if shelf == 'spanish' else 'en'}
     # Catalog cleanup (Steps 1 to 3): fixes the display title and author. Handle, url, sku, isbn are not passed in.
     base = _base_title(short or t)
-    res = CLEAN.clean_record(base, author, AISLES[shelf][1], isbn, _CATALOG_AUTHORS)
+    res = CLEAN.clean_record(base, author, AISLES[shelf][1], isbn, _CATALOG_AUTHORS, handle=p["handle"])
     INFO[p['handle']].update({'raw_title': base, 'raw_author': author, 'clean_title': res['title'], 'author': res['author'],
                               'cleanup_rules': res['rules'], 'cleanup_changed': res['changed']})
     if res['title'] != base: INFO[p['handle']]['short'] = res['title']   # meta descriptions read 'short'; keep them in step

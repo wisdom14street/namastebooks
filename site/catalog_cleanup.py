@@ -76,14 +76,20 @@ def dirty_reasons(author, shelf_label):
     return r
 
 _cache = None
-def isbn_author(isbn):
-    """Author from the committed cache, only for entries marked status "ok". Never calls an API."""
+def _load_cache():
     global _cache
     if _cache is None:
-        try: _cache = json.load(open(CACHE_PATH)).get('authors', {})
+        try: _cache = json.load(open(CACHE_PATH))
         except Exception: _cache = {}
-    e = _cache.get((isbn or '').strip())
-    return e['author'] if e and e.get('status') == 'ok' and e.get('author') else ''
+    return _cache
+def isbn_author(isbn, handle=''):
+    """Author from the committed cache, only for entries marked status "ok". Never calls an API."""
+    doc = _load_cache()
+    for bucket, key in (('authors', (isbn or '').strip()), ('by_handle', handle or '')):
+        if not key: continue
+        e = doc.get(bucket, {}).get(key)
+        if e and e.get('status') == 'ok' and e.get('author'): return e['author']
+    return ''
 
 # ---------------- Step 3 ----------------
 def step3(t):
@@ -102,7 +108,7 @@ def step3(t):
     t = sub('3.5_whitespace_trim', r'^[\s\-\.:;]+|[\s\-:;]+$', '', t)
     return t, list(dict.fromkeys(fired))
 
-def clean_record(title, author, shelf_label, isbn, catalog_authors=frozenset()):
+def clean_record(title, author, shelf_label, isbn, catalog_authors=frozenset(), handle=""):
     """Apply Steps 1 to 3 to one book. title/author are the current display title and author text.
     Returns dict(title, author, rules, changed). author '' means: show no author line."""
     old_title, old_author = title, author or ''
@@ -121,7 +127,7 @@ def clean_record(title, author, shelf_label, isbn, catalog_authors=frozenset()):
         elif extracted:
             new_author = extracted; rules.append('2_repair_step1')
         else:
-            a = isbn_author(isbn)
+            a = isbn_author(isbn, handle)
             if a: new_author = a; rules.append('2_repair_isbn_cache')
             else: new_author = ''; rules.append('2_unresolved_null')
     t, fired = step3(t)
