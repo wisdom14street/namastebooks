@@ -34,6 +34,7 @@ jobs:
           python3 scripts/fetch.py
           python3 scripts/storefront_seo.py
           python3 scripts/test_shelves.py
+          python3 scripts/test_cleanup.py   # title/author cleanup QA gate; fails the deploy on an empty title or a category word as author
           python3 scripts/pickup.py
           python3 scripts/bestsellers.py || echo "best-seller order unavailable; building without it"
           python3 scripts/build.py --site=https://namastebooks.com

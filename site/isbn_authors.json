@@ -1,0 +1,1667 @@
+{
+ "_meta": {
+  "what": "ISBN -> author for books whose title carries no usable author. Used by site/catalog_cleanup.py; the build makes NO API calls.",
+  "status": "ok = used by the build; review = looked up but questionable, NOT used (author line hidden) until a person approves it by changing status to ok; unresolved = no match yet (author line hidden).",
+  "refresh": "python3 scripts/refresh_isbn_authors.py  (manual; Google Books then Open Library; never run in deploy)",
+  "generated": "2026-12-05"
+ },
+ "authors": {
+  "0866902511": {
+   "author": "Astric Numeric Service",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "AFA Tables of Houses: Koch System",
+   "review_reason": "organisation/publisher-like name"
+  },
+  "0911662138": {
+   "author": "M. C",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Light on the Path",
+   "review_reason": "initials only"
+  },
+  "0911662529": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Collected Works Of Aleister Crowley Volume - 2"
+  },
+  "0911662596": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Chalire of Ecstasy"
+  },
+  "0911662618": {
+   "author": "William Walker Atkinson",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Memory Culture"
+  },
+  "0911662677": {
+   "author": "M",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "The Dayspring of Douth",
+   "review_reason": "initials only"
+  },
+  "0914955187": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Sri Aurobindo Essays on the Gita"
+  },
+  "1879410826": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Lead us to Light: Volume 2"
+  },
+  "8174363025": {
+   "author": "Harsha V. Dehejia",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "A Celebration of Love"
+  },
+  "8175361778": {
+   "author": "B.D. Basu",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Devata: Gods and Goddesses of Hindu by a recluse of Vindhyachala"
+  },
+  "8186211659": {
+   "author": "Avinash Veeraraghavan",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "I Love My India: Stories for a City"
+  },
+  "9780062691606": {
+   "author": "Dr. Jill Blakeway",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Energy Medicine: The Science and Mystery of Healing"
+  },
+  "9780063027619": {
+   "author": "Justin Talbot-Zorn, Leigh Marz",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Golden: The Power of Silence in a World of Noise"
+  },
+  "9780143037521": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Art of War by Sun Tzu (Penguin Great Ideas edition, translated by John Minford)"
+  },
+  "9780143105756": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Art of War by Sun Tzu (Penguin Classics edition edited and translated by John Minford)"
+  },
+  "9780143111801": {
+   "author": "Linda Egenes",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Ramayana: A New Retelling of Valmiki's Ancient Epic- Linda Egenes and Kumuda Reddy"
+  },
+  "9780307346742": {
+   "author": "Grace Wilson",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Massage in Minutes"
+  },
+  "9780307741202": {
+   "author": "Alan Watts",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Wisdom Of Insecurity: A Message For An Age Of Anxiety"
+  },
+  "9780313356087": {
+   "author": "Steven Rosen",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Ultimate Journey: Death and Dying in the World's Major Religions"
+  },
+  "9780375705557": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Bhagavad Gita Translated by: Eknath Easwaran"
+  },
+  "9780553277524": {
+   "author": "Eden Gray",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Complete Guide to the Tarot"
+  },
+  "9780593139035": {
+   "author": "The Moth, Mike Birbiglia",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "A Point of Beauty: True Stories of Holding On and Letting Go by The Moth (editor; foreword"
+  },
+  "9780593314661": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Art of War by Sun Tzu (Vintage Classics edition translated by Peter Harris)"
+  },
+  "9780593654507": {
+   "author": "Héctor García, Francesc Miralles",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Four Way Path"
+  },
+  "9780679722960": {
+   "author": "Confucius",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Analects of Confucius by Confucius (translated by Arthur Waley)"
+  },
+  "9780711236493": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Tao Te Ching by Lao Tzu (translated by Stephen Mitchell)"
+  },
+  "9780738736860": {
+   "author": "Israel Regardie",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Philosopher's Stone: Spiritual Alchemy, Psychology, and Ritual Magic"
+  },
+  "9780738742014": {
+   "author": "Sherrie Dillard",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Develop Your Medical Intuition"
+  },
+  "9780738745756": {
+   "author": "Robert Butera",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Yoga Therapy for Stress and Anxiety"
+  },
+  "9780738751634": {
+   "author": "Cyndi Dale",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Raise Clairaudient Energy (Cyndi Dale's Essential Energy Library)"
+  },
+  "9780738766041": {
+   "author": "Mat Auryn, Silver RavenWolf",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Mastering Magick: A Course in Spellcasting for the Psychic Witch (Mat Auryn's Psychic Witc"
+  },
+  "9780738766713": {
+   "author": "Leeza Robertson",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Divine Practice of Angel Numbers: Raise Your Vibration with the Archangels"
+  },
+  "9780738776033": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Tarot: A Card a Day: A Practical and Intuitive Guide by Lavinia Pinello (Author), Valeria "
+  },
+  "9780738777115": {
+   "author": "Moss Matthey, Mhara Starling",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "An Apostate’s Guide to Witchcraft: Finding Freedom Through Magic by Moss Matthey (foreword"
+  },
+  "9780738777696": {
+   "author": "Shelley A. Kaehr, Cyndi Dale",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Ancestral Energy Healing: A Guidebook by Shelley A. Kaehr, Ph.D. (foreword by Cyndi Dale)"
+  },
+  "9780738778037": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Astrological Calendar"
+  },
+  "9780738778068": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Astrological Pocket Planner: Daily Ephemeris & Aspectarian 2026-2028"
+  },
+  "9780738778075": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Daily Planetary Guide: Complete Astrology At-A-Glance"
+  },
+  "9780738778129": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Magical Mystical Cats Calendar"
+  },
+  "9780738778174": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Tarot Calendar: Insights, Spreads & Tips"
+  },
+  "9780738778181": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Witches' Calendar"
+  },
+  "9780738778198": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Witches' Companion: Community Connection Belonging"
+  },
+  "9780738778204": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Witches' Datebook"
+  },
+  "9780738778211": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Llewellyn's 2027 Witches' Spell-A-Day Almanac"
+  },
+  "9780738779195": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Alice in Wonderland Oracle"
+  },
+  "9780744085440": {
+   "author": "DK Publishing, Rageh Omaar",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "The Islam Book",
+   "review_reason": "publisher plus author (DK Publishing, Rageh Omaar)"
+  },
+  "9780756633936": {
+   "author": "DK Publishing",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Signs & Symbols: HC An Illustrated Guide to Their Origins and Meanings by DK (Miranda Bruc",
+   "review_reason": "publisher listed as author (DK Publishing)"
+  },
+  "9780764355585": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Lao Tzu’s Tao Te Ching by Lao Tzu — translated by Chao‑Hsiu Chen"
+  },
+  "9780764365584": {
+   "author": "Jim McCarty",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Ra Material Law of One Book Five: Personal Material–Fragments Omitted from the First Four "
+  },
+  "9780804831864": {
+   "author": "Paul Reps, Nyogen Senzaki",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Zen Flesh, Zen Bones DIS: A Collection of Zen and Pre-Zen Writings by Paul Reps (Author), "
+  },
+  "9780804856089": {
+   "author": "Allan Watts, Mark Watts",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Buddhism: The Religion of No-Religion"
+  },
+  "9780807020562": {
+   "author": "Ha Nhat, Thich Nhat Hanh, Plum Village Community Engaged Buddhism",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Blooming of a Lotus: Essential Guided Meditations for Mindfulness, Healing, and Transforma",
+   "review_reason": "garbled credits (\"Ha Nhat\", community name)"
+  },
+  "9780835606677": {
+   "author": "Bobby Lake-Thom",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Native Healer: Initiation into an Ancient Art by Medicine Grizzlybear (Robert G. Lake)"
+  },
+  "9780835608220": {
+   "author": "Lex Hixon",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Heart of the Qur’an: An Introduction to Islamic Spirituality by Lex Hixon (foreword by"
+  },
+  "9780870816710": {
+   "author": "Anthony F. Aveni",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Behind The Crystal Ball Anthony Aveni"
+  },
+  "9780877285137": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Book 4 Aleister Crowley"
+  },
+  "9780877286707": {
+   "author": "Aleister Crowley",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "777 And Other Qabalistic Writings of Aleister Crowley"
+  },
+  "9780877287278": {
+   "author": "Karen Hamaker-Zondag",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Twelfth House: The Hidden Power in the Horoscope"
+  },
+  "9780877287315": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Inspiration Tarot Gail Fairfield & Patti Provo"
+  },
+  "9780877288947": {
+   "author": "Papus",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Astrology for Initiates: Astrological Secrets of the Western Mystery Tradition by Papus (t"
+  },
+  "9780877738602": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Teachings of Buddha Shambhala Pocket Classics By: Jack Kornfield"
+  },
+  "9780892134496": {
+   "author": "Jayadvaita Swami",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Vanity Karma: Ecclesiastes, the Bhagavad-gita, and the Meaning of Life"
+  },
+  "9780892540808": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "In Praise of the Goddess"
+  },
+  "9780892542147": {
+   "author": "Abraham von Worms, George Dehn, Steven Guth",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Book Of Abramelin: A New Translation"
+  },
+  "9780892818983": {
+   "author": "Allison England",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Aromatherapy and Massage for Mother and Baby"
+  },
+  "9780894869044": {
+   "author": "Anonymous",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Twelve Steps of Alcoholics Anonymous"
+  },
+  "9780898001099": {
+   "author": "Tarthang Tulku",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Challenging Journey Creative Journey: Engaging a journey to self understanding"
+  },
+  "9780898003222": {
+   "author": "Tarthang Tulku",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Mind Over Matter: Reflections on Buddhism in the West"
+  },
+  "9780898003611": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Time, Space, and Knowledge: A New Vision of Reality"
+  },
+  "9780913866528": {
+   "author": "Oswald Wirth",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Oswald Wirth Tarot Deck"
+  },
+  "9780914955979": {
+   "author": "David Frawley",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Ayurvedic Healing: A Comprehensive Guide by Dr. David Frawley (Pandit Vamadeva Shastri)"
+  },
+  "9780940676428": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Doorways to Awakening"
+  },
+  "9780940676442": {
+   "author": "Robert N. Fueston",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Reiki: Transmissions of Light, Volume 1"
+  },
+  "9780940985179": {
+   "author": "Prem Prakash",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Universal Yoga: The Bhagavad Gita for Modern Times- Prem Prakash"
+  },
+  "9780941524223": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Living Within: Yoga Approach to Psychological Health & Growth"
+  },
+  "9780956150738": {
+   "author": "Clive Witham",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Gua Sha: (SPO) A Complete Self-treatment Guide"
+  },
+  "9780961976392": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Bhakti-Yoga in Business: The Spiritual Journey of Dr. N. D. Desai"
+  },
+  "9780971887039": {
+   "author": "James Wasserman, Nancy Wasserman, Aleister Crowley",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "To Perfect This Feast: A Performance Commentary On The Gnostic Mass"
+  },
+  "9780977863303": {
+   "author": "Brahmacharini Sri Lalitambika",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Lalitamba - An Uplifting Literary Experience No.2"
+  },
+  "9780977863310": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Lalitamba - An Uplifting Literary Experience No.1"
+  },
+  "9780984428007": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Psychology of Astro*Carto*Graphy by Jim Lewis (Author), Kenneth Irving"
+  },
+  "9780984627165": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Lyrical Dharma: Hip-Hop as Mindfulness by Born I (Author), Ofosu Jones-Quartey"
+  },
+  "9780996022927": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Power Om"
+  },
+  "9781250207142": {
+   "author": "Brian C. Muraresku, Graham Hancock",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Immortality Key: The Secret History of the Religion with No Name"
+  },
+  "9781250619280": {
+   "author": "Three Initiates",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Kybalion: Hermetic Philosophy (The Essential Wisdom Library)"
+  },
+  "9781398812383": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Essential Book Of Dreams (Elements) Arcturus Publishing"
+  },
+  "9781398828872": {
+   "author": "Marie Bruce",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Essential Book Of Moon Magic (Elements)"
+  },
+  "9781401924577": {
+   "author": "Esther Hicks, Jerry Hicks",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "El Dinero y la Ley de Atraccion: Como Aprender a Atraer Prosperidad, Salud y Felicidad"
+  },
+  "9781401926311": {
+   "author": "Bruce H. Lipton",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Spontaneous Evolution: Our Positive Future"
+  },
+  "9781401950934": {
+   "author": "Natalie Southgate",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Chakradance"
+  },
+  "9781401966850": {
+   "author": "Kyle Gray",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Raise Your Vibration (New Edition): High-Vibe Tools to Support Your Spiritual Awakening"
+  },
+  "9781401978723": {
+   "author": "Chris-Anne",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Tarot for Light Seers: A Journey Through the Symbols, Messages, & Secrets of the Cards"
+  },
+  "9781401998585": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Your Soul Is the Source of Your Power"
+  },
+  "9781446316566": {
+   "author": "Julie Peters",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Witch, Healer, Priestess, Outcast: Divine feminine archetypes for modern life"
+  },
+  "9781454933922": {
+   "author": "Brenda Mallon",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Dream Bible: The Definitive Guide to Over 300 Dream Symbols"
+  },
+  "9781454958390": {
+   "author": "Tiffany Hopkins",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Beyond: A Living Person's Guide to the Dead"
+  },
+  "9781465462916": {
+   "author": "Bibek Debroy",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Illustrated Mahabharata: The Definitive Guide to India's Greatest Epic"
+  },
+  "9781465497680": {
+   "author": "DK Publishing",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Signos y simbolos (Signs and Symbols): Guia ilustrada de su origen y significado",
+   "review_reason": "publisher listed as author (DK Publishing)"
+  },
+  "9781507204290": {
+   "author": "Adams Media Editors, Arnie Kozak",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Buddhism 101: From Karma to the Four Noble Truths, Your Guide to Understanding the Princip",
+   "review_reason": "organisation/publisher-like name"
+  },
+  "9781559394048": {
+   "author": "Anam Thubten, Sharon Roe",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "No Self, No Problem: Awakening to Our True Nature"
+  },
+  "9781561845323": {
+   "author": "Israel Regardie, David Cherubim, Lon Milo Duquette",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Portable Complete Golden Dawn System of Magic Israel Regardie"
+  },
+  "9781565892200": {
+   "author": "Asha Praver",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Swami Kriyananda: As We Have Known Him"
+  },
+  "9781567185379": {
+   "author": "David Pond",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Chakras for Beginners"
+  },
+  "9781570625275": {
+   "author": "Rumi (Jalāl ad-Dīn Muḥammad Balkhī)",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Love Is a Stranger: Selected Lyric Poetry of Jalaluddin Rumi by Mevlana Jalaluddin Rumi (t"
+  },
+  "9781570627477": {
+   "author": "Karma Lingpa",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Tibetan Book of the Dead: The Great Liberation through Hearing in the Bardo by Francesca F"
+  },
+  "9781571746894": {
+   "author": "Azima Melita Kolin",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Rumi’s Little Book of Life: The Garden of the Soul, the Heart, and the Spirit by Jalāl ad‑",
+   "review_reason": "translator listed instead of Rumi"
+  },
+  "9781571747914": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Sun Signs: Sasha Fenton & Jonathan Dee"
+  },
+  "9781573248235": {
+   "author": "John Wheatman",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Meditations on Design: Reinventing Your Home With Style and Simplicity by John Wheatman (p"
+  },
+  "9781577314462": {
+   "author": "Eckhart Tolle",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Practicando el poder de ahora: Ensenanzas, Meditaciones y Ejercicios Escenciales Extraidos"
+  },
+  "9781578633005": {
+   "author": "Ravindra Kumar, Jytte Larsen",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Kundalini Book of Living and Dying"
+  },
+  "9781578636846": {
+   "author": "Lon Milo Duquette",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Enochian Vision Magick: A Practical Guide to the Magick of Dr. John Dee and Edward Kelley"
+  },
+  "9781578637034": {
+   "author": "Susan Shumsky",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Earth Energy Meditations"
+  },
+  "9781578637775": {
+   "author": "Nancy Hendrickson, Benebell Wen",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Ancestral Grimoire: Connect with the Wisdom of the Ancestors through Tarot, Oracles, and M"
+  },
+  "9781578637966": {
+   "author": "Donald C. Laycock",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Complete Enochian Dictionary: A Dictionary of the Angelic Language as Revealed to Dr. John"
+  },
+  "9781578638642": {
+   "author": "Jennifer Cooper Steidley, Theresa Reed",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Tarot Disassembled Guidebook: Deconstructing the Symbols of the Major and Minor Arcana by "
+  },
+  "9781578638949": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Tarot for Introverts and Empaths: Support and Nurture Your Nature by Lori Lytle (Author), "
+  },
+  "9781578639427": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Ankh: The Shape of Life (The Sacred Talisman Series) by The Editors of Weiser Books (Autho"
+  },
+  "9781580911665": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Vibrational Healing Through the Chakras"
+  },
+  "9781580911948": {
+   "author": "Brett Bevell",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Reiki For Spiritual Healing"
+  },
+  "9781582704029": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "A Course in Miracles: Understanding Special Relationships (DVD)"
+  },
+  "9781582704043": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Leap! (DVD)"
+  },
+  "9781582705668": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "iGod (DVD)"
+  },
+  "9781583332160": {
+   "author": "Matthew D. Bauer",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Healing Power of Acupressure and Acupuncture"
+  },
+  "9781585421619": {
+   "author": "Robert Powell",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Meditations on the Tarot: A Journey into Christian Hermeticism"
+  },
+  "9781590035399": {
+   "author": "Cecilia Lattari, Alice Guidi",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Herbana Witch: A Year in the Forest (Working with Herbs, Barks, Mushrooms, Roots, and Flow"
+  },
+  "9781590300237": {
+   "author": "Patañjali",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Yoga-Sutra of Patanjali: A New Translation with Commentary by: Chip Hartranft"
+  },
+  "9781590308066": {
+   "author": "Norman Waddell",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Essential Teachings of Zen Master Hakuin: A Translation of the Sokko‑roku Kaien‑fusets"
+  },
+  "9781590309841": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Book of Five Rings by Miyamoto Musashi (translated by William Scott Wilson)"
+  },
+  "9781591797289": {
+   "author": "Gurmukh Kaur Khalsa, Dorothy Walters, Andrew Newberg",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Kundalini Rising: Exploring the Energy of Awakening"
+  },
+  "9781599636993": {
+   "author": "Judy Hall",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Crystal Bible 3"
+  },
+  "9781608686865": {
+   "author": "Alan Watts",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Two Hands of God: The Myths of Polarity"
+  },
+  "9781608688722": {
+   "author": "Lama Lhanang, Mordy Levine",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Beginner’s Guide to Karma: How to Live with Less Negativity and More Peace BY Lama Rinpoch"
+  },
+  "9781608875436": {
+   "author": "James H Bae",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "In a World of Gods and Goddesses: The Mystic Art of Indra Sharma"
+  },
+  "9781611800388": {
+   "author": "Georg Feuerstein, Brenda Feuerstein",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Bhagavad-Gita: A New Translation (Shambhala Edition)"
+  },
+  "9781611805604": {
+   "author": "Ken Wilber",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Integral Buddhism: And the Future of Spirituality"
+  },
+  "9781611806977": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Art of War by Sun Tzu (translated by Thomas Cleary)"
+  },
+  "9781611808131": {
+   "author": "Maci Daye",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Passion and Presence"
+  },
+  "9781620550984": {
+   "author": "Ócha'ni Lele",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Osogbo: Speaking to the Spirits of Misfortune By Ócha'ni Lele"
+  },
+  "9781620556504": {
+   "author": "Mantak Chia",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Eight Immortal Healers: Taoist Wisdom for Radiant Health"
+  },
+  "9781623170356": {
+   "author": "Marion McConnell, Erich Schiffmann, Ramana Maharshi",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Letters from the Yoga Masters: Teachings Revealed through Correspondence by Marion (Mugs) "
+  },
+  "9781625241078": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Jesus and Lao Tzu: Adventures with the Tao Te Ching"
+  },
+  "9781637480083": {
+   "author": "Synthia Andrews, Dannion Brinkley",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Subtle Energy Work"
+  },
+  "9781638073529": {
+   "author": "Michael Herkes",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Moon Spells for Beginners: A Guide to Moon Magic, Lunar Phases, and Essential Spells & Rit"
+  },
+  "9781639522859": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "KJV Holy Bible, Gift Edition King James Version, Faux Leather Flexible Cover, Blossom Pink"
+  },
+  "9781642970258": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Rumi’s Little Book of Wisdom by Jalāl ad‑Dīn Rūmī (translated by Maryam Mafi)"
+  },
+  "9781642970432": {
+   "author": "George Lizos, Diana Cooper",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Protect Your Light: A Practical Guide to Energy Protection, Cleansing, and Cutting Cords"
+  },
+  "9781644113165": {
+   "author": "Robbie Holz, Judy Katz",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Angels in Waiting: How to Reach Out to Your Guardian Angels and Spirit Guides by Robbie Ho"
+  },
+  "9781644113387": {
+   "author": "Daniel McQueen, Stephen Gray",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Psychedelic Cannabis: Therapeutic Methods and Unique Blends to Treat Trauma and Transform "
+  },
+  "9781644115459": {
+   "author": "Susan J. Wright, Perkins, John",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Chakras en la practica chamanica: Ocho etapas de sanacion y transformacion By y Susan J. W",
+   "review_reason": "garbled name (\"Perkins, John\")"
+  },
+  "9781644118689": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Near‑Death Experience in Ancient Civilizations: The Origins of the World’s Afterlife Belie"
+  },
+  "9781644738276": {
+   "author": "Caroline Myss",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Anatomía del espíritu: La curación del cuerpo llega a través del alma / Anatomy of the Spi"
+  },
+  "9781645472421": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "The Art of Peace by Morihei Ueshiba (translated & edited by John Stevens)"
+  },
+  "9781645472889": {
+   "author": "Thubten Chodron",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Working With Anger: Buddhist Teachings on Patience, Acceptance, and Transforming Negativit"
+  },
+  "9781645473169": {
+   "author": "Chakung Jigme Wangdrak",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Loving Life as It Is: A Buddhist Guide to Ultimate Happiness"
+  },
+  "9781645473466": {
+   "author": "Sharon Salzberg",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "A Heart as Wide as the World: Stories on the Path of Lovingkindness"
+  },
+  "9781645473633": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Blossom Awakening: The Life and Poetry of Wandering Monk Saigyo by Saigyo (Author), Peter "
+  },
+  "9781645473718": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Precious Treasury of the Dharmadhatu: Khangsar Tenpai Wangchuks Collected Works by Longche"
+  },
+  "9781646711079": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Zodiac Tarot Deck & Book Set"
+  },
+  "9781646712618": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Dracones Loqui Oracle Cards Deck"
+  },
+  "9781681375335": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Gold by Rumi (edited & translated by Haleh Liza Gafori)"
+  },
+  "9781683642176": {
+   "author": "Diana Winston",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Little Book of Being: Practices and Guidance for Uncovering Your Natural Awareness"
+  },
+  "9781722502102": {
+   "author": "Claude M. Bristol",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Magic of Believing (Original Classic Edition)"
+  },
+  "9781785357350": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Reiki Insights"
+  },
+  "9781786647672": {
+   "author": "Florian Mussgnug, Mike Adamson, Bill Davidson",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Endless Apocalypse Short Stories (Gothic Fantasy Series)",
+   "review_reason": "anthology; editors/contributors unclear"
+  },
+  "9781788173476": {
+   "author": "Kyle Gray",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Angel Numbers: The Message and Meaning Behind 11:11 and Other Number Sequences"
+  },
+  "9781788883214": {
+   "author": "Miyamoto Musashi",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Book of Five Rings: Deluxe Slipcase Edition by Miyamoto Musashi (translated by Victor Harr"
+  },
+  "9781804173268": {
+   "author": "J. K. Jackson",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Egyptian Myths & Legends Tales of Heroes, Gods & Monsters By r J.K. Jackson"
+  },
+  "9781835627914": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Odysseus (Myths, Gods, & Immortals) New & Ancient Greek Tales"
+  },
+  "9781838576370": {
+   "author": "孙武 (Sun Tzu)",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "Art of War: Gilded Pocket Edition (Arcturus Ornate Classics) by Sun Tzu (translated by Lio",
+   "review_reason": "non-Latin characters"
+  },
+  "9781844090839": {
+   "author": "Dawn Nelson",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "From the Heart Through the Hands: The Power of Touch in Caregiving"
+  },
+  "9781847742131": {
+   "author": "Haifaa Younis",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Builders of a Nation: Younis, Haifaa"
+  },
+  "9781849051491": {
+   "author": "Mahendra Perera",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Making Sense of Near-Death Experiences: A Handbook for Clinicians"
+  },
+  "9781879410008": {
+   "author": "Ramakrishnananda Puri Swami",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Blessed Life: Discourses on Spirituality"
+  },
+  "9781883360245": {
+   "author": "Foundation for Inner Peace",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "A Course in Miracles: Combined Volume by Helen Schucman (Foundation for Inner Peace)",
+   "review_reason": "organisation, not the byline (ACIM)"
+  },
+  "9781883360252": {
+   "author": "Foundation for Inner Peace",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "A Course in Miracles: Combined Volume by Helen Schucman (Foundation for Inner Peace)",
+   "review_reason": "organisation, not the book's byline (A Course in Miracles is by Helen Schucman / FIP)"
+  },
+  "9781883360269": {
+   "author": "Foundation For Inner Peace",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "A Course in Miracles: Combined Volume by Foundation for Inner Peace (original text by Hele",
+   "review_reason": "organisation, not the byline (ACIM)"
+  },
+  "9781888375916": {
+   "author": "Thích Nhất Hạnh",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Happiness: Essential Mindfulness Practices BY Thich Nhat Hanh"
+  },
+  "9781891824302": {
+   "author": "Joshua David Stone",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Complete Ascension Index: Index Of Dr. Joshua Stone's Ascension Series"
+  },
+  "9781896853321": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Quest for Success Dvd"
+  },
+  "9781912634460": {
+   "author": "Elizabeth Sulis Kim, Kaitlynn Copithorne",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Spiritus Mundi Writings Borne From The Occult"
+  },
+  "9781922468482": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "2027 Seasons of the Witch Wall Calendar"
+  },
+  "9781923208629": {
+   "author": "Juliet Diaz",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Altar Within: A Devotional Guide to Liberation, Revised 2nd Edition"
+  },
+  "9781931412186": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Bedside Kama Sutra Kit"
+  },
+  "9781932771183": {
+   "author": "Arjen van der Kooij",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Doorway to Eternity: Celebrating the Land of Krishna"
+  },
+  "9781932771909": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Brushing the Spirit Art by Charan Sharma/ Foreward by Donald Kuspit"
+  },
+  "9781938289262": {
+   "author": "Rumi (Jalāl ad-Dīn Muḥammad Balkhī)",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Rumi’s Little Book of Love: 150 Poems That Speak to the Heart by Rumi (translated by Marya"
+  },
+  "9781942775621": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "2027 We'Moon Datebook: Moon Calendar & Astrological Planner"
+  },
+  "9781945894282": {
+   "author": "Prabhuji David Ben Yosef Har-Zion",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Bhakti Yoga: The Path of Love"
+  },
+  "9781945894305": {
+   "author": "Prabhuji David Ben Yosef Har-Zion",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Kundalini Yoga: The Power is in You"
+  },
+  "9781945894329": {
+   "author": "Prabhuji David Ben Yosef Har-Zion",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Experimenting with the Truth"
+  },
+  "9781945894343": {
+   "author": "Prabhuji David Ben Yosef Har-Zion",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Advaita Vedanta: Being the Self"
+  },
+  "9781945894367": {
+   "author": "Prabhuji David Ben Yosef Har-Zion",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Tantra: Liberation in the World"
+  },
+  "9781948626743": {
+   "author": "Clark Strand",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Now Is the Hour of Her Return: Poems in Praise of the Divine Mother Kali"
+  },
+  "9781948626927": {
+   "author": "Jampa Yonten, Kyle Weaner",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Compassion as Remedy in Tibetan Medicine: Healing through Limitless Compassion"
+  },
+  "9781950253470": {
+   "author": "Molly McCord, Theresa Reed",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Soul Growth Astrology: A Workbook for Realizing Your Heart’s True Desires by Molly McCord "
+  },
+  "9781952692338": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Bodhisattva Path: Commentary on the Vimalakirti and Ugrapariprccha Sutras BY Thich Nhat Ha"
+  },
+  "9781953384225": {
+   "author": "Tatjana Burzanovic",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "The Bhagavad Gita: A New Translation",
+   "review_reason": "unsure translator vs. author"
+  },
+  "9781959883968": {
+   "author": "Frater Barrabbas",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Magical Notary Art: Sigils, Seals, Notaries, & Signatures"
+  },
+  "9781999690496": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Search for Truth Life and Teachings of the Indian Sufi Shaykh By Shaykh Azad Rasool (r.a.)"
+  },
+  "9782896261734": {
+   "author": "Monika Muranyi, Kryon",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Human Akash: A Discovery of the Blueprint Within by Monika Muranyi (Author), Kryon"
+  },
+  "9788178231181": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Photographs of Sri Ramakrishna – Sarada Devi by Swami Vidyatmananda (John Yale) and Dr. Pu"
+  },
+  "9788193704721": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Prana's Words"
+  },
+  "9788193704738": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Yogiraj Gita (English and Hindi Edition)"
+  },
+  "9788193704745": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Ashoke's Soul in Yogic Prose"
+  },
+  "9788410121157": {
+   "author": "Marco Aurelio",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Meditaciones de Marco Aurelio (Spanish Edition)- Marco Aurelio"
+  },
+  "9788418531071": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Brujeria verde: Descubre la magia de las plantas, hierbas, cristales y mas"
+  },
+  "9788419685605": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "La Sabiduria Y El Significado Profundo de las Ensenanzas de Jesus de Nazaret"
+  },
+  "9788419685650": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "La mujer medicina. El oráculo: Estuche libro más cartas (Spanish Edition)"
+  },
+  "9789745240780": {
+   "author": "Denise Tomecko",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Buddhist Healing In Laos: Plants of the Fragrant Forest"
+  },
+  "9798217134281": {
+   "author": "DK Publishing",
+   "source": "open_library",
+   "status": "review",
+   "checked": "2026-12-05",
+   "title": "A History of Horror, Fear, and the Uncanny",
+   "review_reason": "publisher listed as author (DK Publishing)"
+  },
+  "9798887621067": {
+   "author": "Rumi, Muhammad Ali Mojaradi",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "The Flame of Love: Rumi's 100 Most Passionate Poems by Rumi (translated by Muhammad Ali Mo"
+  },
+  "9798888501351": {
+   "author": "Miguel Conner",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Occult Elvis: The Mystical and Magical Life of the King"
+  },
+  "9798891380653": {
+   "author": "John Rota",
+   "source": "open_library",
+   "status": "ok",
+   "checked": "2026-12-05",
+   "title": "Let Go, Let Golf: Mindful Ways to Practice with Purpose"
+  },
+  "9798985626605": {
+   "author": "",
+   "status": "unresolved",
+   "tried": [
+    "open_library"
+   ],
+   "checked": "2026-12-05",
+   "title": "Yin Yoga & Meditation by Sagel Urlacher (Author)"
+  }
+ }
+}
