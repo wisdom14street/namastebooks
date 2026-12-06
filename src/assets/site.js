@@ -13,9 +13,9 @@
     if(f.q&&!new RegExp(f.q,'i').test(x.t))return false;return true}
   const W=u=>[200,300,400,600].map(w=>u.replace(/width=\d+/,'width='+w)+' '+w+'w').join(', ');
   const noph=(x,m)=>`<div class="noph ${m.phClass||''}" role="img" aria-label="${esc(x.t)}: ${esc((m.phLabel||'').toLowerCase())}"><span class="t1">${esc(x.t)}</span>${x.a?`<span class="t2">${esc(x.a)}</span>`:''}<em>${esc(m.phLabel||'')}</em></div>`;
-  const card0=(x,m)=>{const col=m.aisles[x.c].color,tag=x.a||(x.f?m.fams[x.f]:m.aisles[x.c].name);
+  const card0=(x,m)=>{const col=m.aisles[x.c].color,tag=x.a||'';
     const ph=x.x?`<div class="ph" style="--c:${col}">${noph(x,m)}</div>`:`<div class="ph"><img loading="lazy" decoding="async" src="${esc(x.i)}" srcset="${esc(W(x.i))}" sizes="(min-width:1050px) 23vw,(min-width:700px) 31vw,47vw" alt="${esc(x.t)}" width="400" height="400"></div>`;
-    return `<a class="card" href="/products/${x.h}/">${ph}<div class="meta"><span class="tag" style="--c:${col}">${esc(tag)}</span><h3>${esc(x.t)}</h3><p class="price">${x.n>1?'<small>'+x.n+' options from</small> ':''}${x.o?'<s>'+money(x.o)+'</s> ':''}${money(x.p)}</p></div></a>`};
+    return `<a class="card" href="/products/${x.h}/">${ph}<div class="meta">${tag?`<span class="tag" style="--c:${col}">${esc(tag)}</span>`:''}<h3>${esc(x.t)}</h3><p class="price">${x.n>1?'<small>'+x.n+' options from</small> ':''}${x.o?'<s>'+money(x.o)+'</s> ':''}${money(x.p)}</p></div></a>`};
   const atc=x=>x.v?`<button type="button" class="atc" data-atc data-v="${x.v}" data-h="${esc(x.h)}" data-t="${esc(x.t)}" data-p="${x.p}" data-i="${esc(x.i)}" data-c="${esc(x.c)}" data-k="${esc(x.k)}" aria-label="Add ${esc(x.t)} to cart">Add to cart</button>`:`<a class="atc" href="/products/${esc(x.h)}/" aria-label="Choose options for ${esc(x.t)}">Choose options</a>`;
   const card=(x,m)=>card0(x,m).replace('<a class="card" ','<div class="card"><a class="clink" ')+atc(x)+'</div>';
   const words=q=>q.toLowerCase().split(/\s+/).filter(Boolean);

@@ -1,6 +1,7 @@
 """Namaste Books (namastebooks.com): a browsable bookstore for the spiritual, metaphysical and philosophy shelves of the
 Namaste inventory. Books only (plus true book-and-deck sets). Copy written for this site only."""
 import re, os, json, types, collections
+import catalog_cleanup as CLEAN
 from bookcls import book_kind, shelf_of, split_author, is_spanish_title, off_topic, reviewed_shelf, SHELF_KEYS, isbn_of
 E = __import__('html').escape
 ICON = 'book'
@@ -23,16 +24,34 @@ def publisher_name(vendor):
     vendor = (vendor or '').strip()
     if vendor in _SKIP_VENDOR: return ''
     return PUBLISHERS.get(vendor, vendor)
+def _split(t):
+    """(title without the author tail, author) from a Shopify title; also handles "Title - Author"."""
+    short, author = split_author(t)
+    if not author:
+        m = re.search(r'\s[-\u2013]\s([A-Z][\w.\' ]{3,38})$', t)   # "Title - Author" style
+        if m and len(m.group(1).split()) <= 4: short, author = t[:m.start()].strip(), m.group(1).strip()
+    return short, author
+def _base_title(t):
+    t = re.sub(r'\s*\((?:H|HC|Hardcover|Paperback|PB|P)\)\s*', ' ', t)
+    return _PR.clean_title(t)
+def _catalog_authors():
+    """Lower-cased author names already in the catalog; lets Step 1B accept a one-word author it has seen before."""
+    p = os.path.join(os.path.dirname(__file__), '..', 'data', 'all_products.json'); out = set()
+    try:
+        for q in json.load(open(p)):
+            if book_kind(q):
+                a = _split(q['title'])[1]
+                if a: out.add(a.lower())
+    except Exception:
+        pass
+    return out
 def category(p):
     k = book_kind(p)
     if not k: return None
     t = p['title']
     reviewed = reviewed_shelf(p)
     if k == 'book' and off_topic(t) and not reviewed: return None
-    short, author = split_author(t)
-    if not author:
-        m = re.search(r'\s[-\u2013]\s([A-Z][\w.\' ]{3,38})$', t)   # "Title - Author" style
-        if m and len(m.group(1).split()) <= 4: short, author = t[:m.start()].strip(), m.group(1).strip()
+    short, author = _split(t)
     isbn = isbn_of(p)
     ty = (p.get('product_type') or '').strip().lower()
     kind = 'video' if ty in ('dvd', 'spiritual dvd') else 'audio' if ty == 'audio course' else k
@@ -48,6 +67,12 @@ def category(p):
         shelf = shelf_of(p)
     INFO[p['handle']] = {'author': author, 'isbn': isbn, 'kind': kind, 'shelf': shelf, 'short': short or t,
                          'publisher': publisher_name(p.get('vendor', '')), 'lang': 'es' if shelf == 'spanish' else 'en'}
+    # Catalog cleanup (Steps 1 to 3): fixes the display title and author. Handle, url, sku, isbn are not passed in.
+    base = _base_title(short or t)
+    res = CLEAN.clean_record(base, author, AISLES[shelf][1], isbn, _CATALOG_AUTHORS, handle=p["handle"])
+    INFO[p['handle']].update({'raw_title': base, 'raw_author': author, 'clean_title': res['title'], 'author': res['author'],
+                              'cleanup_rules': res['rules'], 'cleanup_changed': res['changed']})
+    if res['title'] != base: INFO[p['handle']]['short'] = res['title']   # meta descriptions read 'short'; keep them in step
     return shelf
 def assign(x): return x['base']
 
@@ -77,6 +102,7 @@ def _author_counts():
         pass
     return c
 _AC = _author_counts(); _AN = {}
+_CATALOG_AUTHORS = _catalog_authors()
 def _brand_of(title, vendor=''):
     a = split_author(title)[1]
     if not a: return ''
@@ -119,7 +145,7 @@ AISLES = {
  'journals':   ('Journals, Almanacs & Calendars', 'Journals', 'guided-journals-almanacs', 'Prompted journals, workbooks, yearly almanacs and wall calendars from book publishers, the kind you write in, read through or hang up for the year.', '#6a5a3a'),
  'sets':       ('Book & Deck Sets', 'Book & deck sets', 'book-and-deck-sets', 'Boxed sets where a full book comes with its own deck of cards.', '#4a3b8f'),
 }
-def CARD_TAG(x): return INFO.get(x['handle'], {}).get('author') or AISLES[x['aisle']][1]
+def CARD_TAG(x): return INFO.get(x['handle'], {}).get('author') or ''   # never the shelf name; empty hides the line
 SHOP_ORDER = None
 del SHOP_ORDER
 
@@ -369,9 +395,9 @@ DESC_HEAD = 'About this book'
 PH_LABEL = 'Cover image coming'
 PH_CLASS = 'cover'
 def _short(x):
-    t = INFO.get(x['handle'], {}).get('short') or x['title']
-    t = re.sub(r'\s*\((?:H|HC|Hardcover|Paperback|PB|P)\)\s*', ' ', t)
-    return _PR.clean_title(t)
+    i = INFO.get(x['handle'], {})
+    if i.get('clean_title'): return i['clean_title']
+    return _base_title(i.get('short') or x['title'])
 def DISPLAY_TITLE(x): return _short(x)
 def CARD_TITLE(x):
     t = _short(x)
