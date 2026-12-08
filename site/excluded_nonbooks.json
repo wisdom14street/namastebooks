@@ -1,0 +1,13 @@
+{
+  "_comment": "Non-book listings left out of the namastebooks.com build (Sahil, Dec 7, 2026, BOOKS:seo-plan). Shopify is not touched. Each old URL gets a redirect page in the build: reading sessions go to the Book a Reading page on namastebookshop.com, the display card to /shop/.",
+  "items": {
+    "15-minutes-tarot-reading-with-andrea": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "30-minutes-tarot-reading-with-andrea": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "30-minutes-alexander-astrology-readings-with-flower-essences": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "30-minutes-alexander-vedic-astrology-readings": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "30-minutes-mediumship-session-with-gretchen": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "45-minutes-mediumship-session-with-gretchen": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "60-minutes-mediumship-session-with-gretchen": {"reason": "reading session", "redirect": "https://namastebookshop.com/pages/book-a-reading"},
+    "jade-display-card": {"reason": "display card, not a book", "redirect": "/shop/"}
+  }
+}

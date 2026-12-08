@@ -17,7 +17,11 @@ PUBLISHERS = {'Llewellyn Worldwide Ltd.': 'Llewellyn', 'Llewellyn Publications':
               'Self-Realization Fellowship': 'Self-Realization Fellowship', 'Lotus Press': 'Lotus Press', 'Schiffer Publishing': 'Schiffer Publishing', 'Shambhala Publications': 'Shambhala',
               'Hay House': 'Hay House', 'Crystal Clarity Publishers': 'Crystal Clarity Publishers', 'DK Publishing': 'DK',
               'Simon & Schuster': 'Simon & Schuster', 'Penguin Random House': 'Penguin Random House', 'Harper Collins Publishers': 'HarperCollins',
-              'Hachette Book Group': 'Hachette', 'Penguin Publishing Group': 'Penguin Random House'}
+              'Hachette Book Group': 'Hachette', 'Penguin Publishing Group': 'Penguin Random House',
+              'Hay House, Incorporated': 'Hay House', 'Hunt Publishing Limited, John': 'John Hunt Publishing',
+              'Shambhala Publications, Incorporated': 'Shambhala', 'Inner Traditions International, Limited': 'Inner Traditions',
+              'Crown Publishing Group, The': 'Crown Publishing Group', 'US Games Systems': 'U.S. Games Systems', 'U.S. Games Systems, Inc.': 'U.S. Games Systems',
+              "Llewellyn's Card": 'Llewellyn'}
 # Wholesalers and the shop itself are not the book's publisher.
 _SKIP_VENDOR = {'', 'Namaste Bookshop', 'Ingram Publisher Services', 'MPS Distribution Center', 'TexasBKMN', 'Nirvana Inc', 'Consignments', 'Lotus Light Enterprises/NEwleaf', 'Llewellyn 2027'}
 def publisher_name(vendor):

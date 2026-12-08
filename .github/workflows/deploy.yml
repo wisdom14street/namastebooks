@@ -38,6 +38,8 @@ jobs:
           python3 scripts/pickup.py
           python3 scripts/bestsellers.py || echo "best-seller order unavailable; building without it"
           python3 scripts/build.py --site=https://namastebooks.com
+          python3 scripts/test_canonical.py   # cross-domain canonical gate (reads dist/): product canonicals point to namastebookshop.com, sitemap has no product URLs
+          python3 scripts/test_seo_plan.py   # SEO plan gate (reads dist/): every book linked from a shelf, shelf copy 120-250 words, CollectionPage/ItemList, generated titles unique, seller/returns/shipping schema, excluded non-books redirected
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
