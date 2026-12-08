@@ -563,7 +563,7 @@ S.shop_page = shop_page
 shop_page('/shop/', C.SHOP_TITLE(S), C.SHOP_DESC(S), C.SHOP_H1, C.SHOP_SUB(S), crumbs=[('Home', '/'), ('Shop', '/shop/')])
 import shelfpages as SP
 _LANDINGS = [L for L in C.LANDINGS(S) if any(match(x, L['filter']) for x in products)]
-LIST_PAGES = {L['path']: L['h1'] for L in _LANDINGS if L['path'].startswith('/reading-list/')}
+SHELF_LIST_PAGES = {L['path']: L['h1'] for L in _LANDINGS if L['path'].startswith('/reading-list/')}
 # reading-list -> shelves it belongs with (for links on product pages and at the end of shelf copy)
 LIST_SHELVES = {f'/reading-list/{k}/': v.get('shelves', []) for k, v in SP.SS.READING_LISTS.items()}
 SHELF_PATH = {k: f'/shop/{AISLES[k][2]}/' for k in AISLE_KEYS}
@@ -574,7 +574,7 @@ for k in AISLE_KEYS:
     pool_all = (by_rank(pool_all) if HAS_RANK else pool_all)
     title = (c['title'] + ' | ' + BRAND) if c.get('title') else C.AISLE_TITLE(S, k)
     desc = c.get('meta') or C.AISLE_DESC(S, k)
-    about = SP.shelf_about_html(k, pool_all, LIST_PAGES)
+    about = SP.shelf_about_html(k, pool_all, SHELF_LIST_PAGES)
     ld = ldjson(SP.collection_ld(SITE, SHELF_PATH[k], c.get('title') or a[0], desc, pool_all, product_canonical, lang=c.get('lang', 'en')))
     shop_page(SHELF_PATH[k], title, desc, a[0], a[3], {'aisle': [k]}, crumbs=[('Home', '/'), ('Shop', '/shop/'), (a[0], SHELF_PATH[k])],
               extra_ld=ld, paginate=True, after_html=about)
