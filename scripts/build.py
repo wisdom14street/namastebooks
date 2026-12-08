@@ -163,7 +163,7 @@ AUTHORS = AU.AuthorIndex()
 for x in products:
     x['clean_author'] = (C.INFO.get(x['handle'], {}).get('author') or '').strip()
     AUTHORS.add(x['clean_author'], x['handle'], x['aisle'])
-PAST = RD.load_past()
+PAST = RD.load_past_with_live()   # committed site/past_urls.json + live deployed /data/past_urls.json
 AUTHOR_PAGES = AUTHORS.build_pages(RD.previous_author_slugs(PAST))
 for x in products:
     k = AU.canon_key(x['clean_author']) if x['clean_author'] else ''
@@ -726,7 +726,7 @@ for s, e in sorted(PAST['authors'].items()):
                 tgt, label = _shelf_path[top], f'{AISLES[top][0]} shelf'
     if not tgt: tgt, label = '/authors/', 'Authors A to Z'
     if RD.write_stub(DIST, path, tgt, label, SITE): REDIRECTS.append((path, tgt, label))
-# grow the persistent list with everything published today (written to dist; commit it back to keep history)
+# grow the persistent list with everything published today (deployed to /data/past_urls.json and read back by the next build)
 _past_out = {'products': dict(PAST['products']), 'authors': dict(PAST['authors'])}
 for x in products:
     _past_out['products'].setdefault(x['handle'], {'title': x['dtitle'], 'author': x.get('clean_author', ''), 'shelf': x['aisle'], 'source': 'build'})

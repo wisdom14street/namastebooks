@@ -160,3 +160,47 @@ if os.path.isdir(DIST):
         for u in re.findall(r'href="/authors/([^/"]+)/"', m.group(1)):
             if AU.key(u.replace('-', ' ')) in _na: fail(f'publisher author link: /authors/{u}/ in {f}')
 print(f'approved missing-author overrides (status ok): {_n_ok}')
+
+# ---- past-URL history: committed site/past_urls.json + live deployed /data/past_urls.json ----
+import io, contextlib, http.server, threading
+import redirects as RD
+_c = {'products': {'a': {'title': 'A committed'}, 'b': {'title': 'B'}}, 'authors': {'x': {'name': 'X'}}}
+_l = {'products': {'a': {'title': 'A live'}, 'c': {'title': 'C'}}, 'authors': {'y': {'name': 'Y'}}}
+_m = RD.merge_past(_c, _l)
+if set(_m['products']) != {'a', 'b', 'c'}: fail(f'merge_past products union: {sorted(_m["products"])}')
+if _m['products']['a']['title'] != 'A committed': fail('merge_past: committed entry should win on conflict')
+if set(_m['authors']) != {'x', 'y'}: fail(f'merge_past authors union: {sorted(_m["authors"])}')
+if RD.merge_past(_c, None) != {'products': _c['products'], 'authors': _c['authors']}: fail('merge_past with no live list')
+
+class _H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == '/ok.json':
+            body = json.dumps(_l).encode(); self.send_response(200); self.send_header('Content-Type', 'application/json')
+        else:
+            body = b'<html>404</html>'; self.send_response(404); self.send_header('Content-Type', 'text/html')
+        self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+    def log_message(self, *a): pass
+_srv = http.server.HTTPServer(('127.0.0.1', 0), _H)
+threading.Thread(target=_srv.serve_forever, daemon=True).start()
+_base = f'http://127.0.0.1:{_srv.server_port}'
+try:
+    _live = RD.fetch_live_past(_base + '/ok.json', timeout=5)
+    if not _live or set(_live['products']) != {'a', 'c'}: fail(f'fetch_live_past ok: {_live}')
+    _err = io.StringIO()
+    with contextlib.redirect_stderr(_err):
+        _bad = RD.fetch_live_past(_base + '/missing.json', timeout=5)
+    if _bad is not None: fail('fetch_live_past should return None on 404')
+    if 'WARNING' not in _err.getvalue(): fail('fetch_live_past 404 should log a warning')
+    _err = io.StringIO()
+    with contextlib.redirect_stderr(_err):
+        _bad2 = RD.fetch_live_past('http://127.0.0.1:9/past_urls.json', timeout=2)   # nothing listens
+    if _bad2 is not None or 'WARNING' not in _err.getvalue(): fail('fetch_live_past should fall back (with warning) when unreachable')
+finally:
+    _srv.shutdown()
+_committed = RD.load_past()
+_err = io.StringIO()
+with contextlib.redirect_stderr(_err):
+    _fb = RD.load_past_with_live('http://127.0.0.1:9/past_urls.json')
+if set(_fb['products']) != set(_committed['products']) or set(_fb['authors']) != set(_committed['authors']):
+    fail('load_past_with_live fallback should equal the committed list')
+print('past-URL merge: union, committed-wins, live fetch and fallback-with-warning checked')

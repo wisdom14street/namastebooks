@@ -1,5 +1,5 @@
 {
- "_comment": "Persistent list of product and author URLs published on namastebooks.com. scripts/build.py writes a redirect stub (meta refresh + canonical) for any listed URL that is not generated that day, and writes the merged list (plus that day's pages) to dist/data/past_urls.json. Commit dist/data/past_urls.json back to site/past_urls.json periodically so history keeps growing.",
+ "_comment": "Persistent list of product and author URLs published on namastebooks.com. At the start of every build, scripts/build.py fetches the live https://namastebooks.com/data/past_urls.json (published by the last deploy) and merges it with this file, so the history keeps growing without committing back to the repo. If that fetch fails, this file alone is used and a warning is logged. Any listed URL not generated that day gets a redirect stub (meta refresh + canonical). The merged list plus that day's pages is written to dist/data/past_urls.json, which is deployed at /data/past_urls.json.",
  "products": {
   "10-minute-crystal-ball-easy-tips-for-developing-your-inner-wisdom-and-psychic-powers-by-skye-alexander": {
    "title": "10‑Minute Crystal Ball: Easy Tips for Developing Your Inner Wisdom and Psychic Powers",
