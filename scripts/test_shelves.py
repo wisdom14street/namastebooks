@@ -457,6 +457,12 @@ LP_FORBID = {
     'vedic2': r'Vedic Secrets to Happiness',
     'witch-start2': r'^Living Wicca',
     'manifest2': r'^Motivation Manifesto',
+    'manifest3': r'^Everyday Tarot',
+    'manifest4': r'^Plant Magic for the Beginner Witch',
+    'manifest5': r'^Empower Your Inner Psychic',
+    'manifest6': r'Raise Your Vibration \(New Edition\)',
+    'gift2': r'^Illustrated Herbiary',
+    'gift3': r'^Tarot voor beginners',
 }
 for key, rx in LP_FORBID.items():
     key = re.sub(r'\d+$', '', key)

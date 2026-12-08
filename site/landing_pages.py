@@ -27,8 +27,6 @@ _VEDIC = _rx(r'vedic|jyotish|nakshatra|hindu astrology')
 _DIASPORA = _rx(r'\bvoodoo\b|\bvodou\b|\bhoodoo\b|\borishas?\b|\bsanter[ií]a\b|\byoruba\b|\bif[aá]\b|\blwa\b|\bconjure\b|container conjure|conjuring the|rootwork|21 divisions|afro-cuban|candombl|diloggún|caribbean')
 _POCKET = _rx(r'\bpocket\b|mini book|\(rp minis\)|tiny book|little pocket')
 _CAL_WORD = _rx(r'calendar|calendario|planner|almanac|datebook|diary|ephemeris')
-_MANIFEST_CORE = _rx(r'manifest(?!ations\b)(?!o\b)|law of attraction|law of assumption')   # not 'manifesto', not the plural 'manifestations'
-_MANIFEST_SIDE = _rx(r'abundance|\bmoney\b|prosperity|wealth|\battract')
 _AFTER = _rx(r'\bdying\b|\bdeath\b|\bgrief|bereave|near[\s\u2011-]death|after[\s\u2011-]death|afterlife|\bbardo\b|reincarnat|beyond the veil|life beyond|messages from (?:spirit|beyond|heaven)|from heaven|the other side|\bphowa\b|mourning|sorrow')
 
 
@@ -79,12 +77,25 @@ def calendars_rule(year):
     return rule
 
 
+# Manifestation list: the book has to be about manifesting or the law of attraction, not just mention it.
+# A match is the term in the main title (the part before a colon or dash, or the first ten words when there is no
+# subtitle). Subtitle-only mentions such as "Everyday Tarot: ... Manifest Your Future" are out. The few titles
+# below say in their subtitle that manifesting is the whole subject, and were checked one by one.
+_MANIFEST_MAIN = _rx(r'manifest|law of attraction|law of assumption')
+_MANIFEST_KEEP = _rx(r'^vortex\b|^attract it all|^beyond wanting|^money loves me|^soulmate secret|^raise your vibration: your guide|^from imagination to reality|'
+                     r'^crystal grids: master the secrets of manifestation|^magical ever after|^growing big dreams|^creating money|'
+                     r'^21 days to become a money magnet|^wealth witchery|^el diario de la chica con suerte')
+
+
+def _main_title(t):
+    main = re.split(r':| [-\u2013\u2014] ', t, maxsplit=1)[0]
+    return ' '.join(main.split()[:10])
+
+
 def _manifest(t, tags, shelf, full):
     if shelf in ('religions', 'fiction'): return False
-    if re.search(r'trilogy|dying to be me|cancer|troubadour|embodying tara|hindu deities', t, I): return False
-    if _MANIFEST_CORE.search(t): return True
-    # Money and abundance books join only when the title is about creating or attracting it.
-    return bool(_MANIFEST_SIDE.search(t)) and bool(re.search(r'creat|attract|magnet|secret|inner path|unlimited|financial sorcery|law of divine compensation|money loves|energy of money|at peace with money|cosmic currency|zenvesting', t, I))
+    if re.search(r'trilogy|dying to be me|cancer|troubadour|embodying tara|hindu deities|manifesto', t, I): return False
+    return bool(_MANIFEST_MAIN.search(_main_title(t))) or bool(_MANIFEST_KEEP.search(t))
 
 
 def _afterlife(t, tags, shelf, full):
@@ -94,6 +105,7 @@ def _afterlife(t, tags, shelf, full):
 
 def _gift(t, tags, shelf, full):
     # Only editions made to be given, or a boxed book-and-deck set. A plain hardcover "(H)" is not enough.
+    if re.search(r'illustrated herbiary|tarot voor beginners', t, I): return False   # a plain hardcover, and a Dutch edition
     if shelf == 'sets':
         return not re.search(r'\bset of|volume set|2 volume|english and hindi', t, I)
     return bool(re.search(r'gift edition|deluxe|gilded|slipcase|silkbound|silk hardbound', full, I))
@@ -167,14 +179,14 @@ PAGES = [
                'Moon-phase calendars are popular with gardeners and anyone who follows lunar cycles. <em>We&rsquo;Moon on the Wall</em> and the <em>Lunar Calendar</em> mark the phases, and Llewellyn&rsquo;s <em>Astrological Calendar</em> and <em>Astrological Pocket Planner</em> add planetary positions.',
                'This list always shows the coming year&rsquo;s editions, so from late summer it moves on to the next year. Stock changes through the season, and popular designs can sell out. The <a href="/shop/guided-journals-almanacs/">journals, almanacs and calendars shelf</a> also has undated journals and workbooks.']},
     {'key': 'manifest', 'slug': 'manifestation-and-the-law-of-attraction', 'h1': 'Manifestation and the law of attraction', 'rule': _manifest,
-     'title': 'Manifestation, Abundance and Law of Attraction Books',
-     'sub': 'Books on setting an intention, shaping a habit and attracting what you want.',
-     'desc': 'Manifestation, abundance and law of attraction books: practical guides, spiritual teachings, money magic and journals.',
-     'intro': ['Books on manifestation, the law of attraction and abundance, from step-by-step workbooks to spiritual teachings and money magic.'],
+     'title': 'Manifestation and Law of Attraction Books',
+     'sub': 'Books whose subject is manifesting: intention, visualization and the law of attraction.',
+     'desc': 'Books about manifestation and the law of attraction: practical guides, the Abraham-Hicks teachings, witchcraft takes on manifesting, and journals.',
+     'intro': ['Books whose subject is manifestation and the law of attraction, from step-by-step workbooks to the Abraham-Hicks teachings and witchcraft takes on the idea.'],
      'about_h': 'The different voices on manifestation',
-     'about': ['The books on this list share an idea, that what you focus on and intend shapes what comes next, but they come from very different places. Some are practical self-help, with steps and exercises, such as Roxie Nafousi&rsquo;s <em>Manifest: 7 Steps to Living Your Best Life</em>. Some come from spiritual teachers: Esther and Jerry Hicks wrote several law of attraction books based on the Abraham teachings, and Marianne Williamson&rsquo;s <em>Law of Divine Compensation</em> and Deepak Chopra&rsquo;s <em>Abundance</em> take a spiritual view of work and money.',
-               'Others come through magic and ritual. Jason Miller&rsquo;s <em>Financial Sorcery</em> and <em>Manifesting by the Moon</em> treat manifesting as spell work, and there are journals with prompts for scripting and the 369 method. Neville Goddard&rsquo;s teaching on imagination turns up in <em>From Imagination to Reality</em> and a small book of his quotes.',
-               'For money specifically, look for titles on abundance and prosperity, such as <em>Money Loves Me</em> and <em>Creating Money</em>. If you like to write things down, the journals here give you prompts to work through. None of these books is financial advice; they are about mindset and practice.']},
+     'about': ['The books on this list share an idea, that what you focus on and intend shapes what comes next, but they come from very different places. Some are practical self-help, with steps and exercises, such as Roxie Nafousi&rsquo;s <em>Manifest: 7 Steps to Living Your Best Life</em>, <em>Manifesting Made Easy</em> and <em>Law of Attraction, Plain and Simple</em>. Some come from spiritual teachers: Esther and Jerry Hicks wrote several law of attraction books based on the Abraham teachings, including <em>Vortex</em> and <em>Money, and the Law of Attraction</em>.',
+               'Others come through magic and ritual. <em>Manifesting by the Moon</em> works with lunar cycles, <em>Witch&rsquo;s Guide to Manifestation</em> and <em>Wealth Witchery</em> use spells, and <em>Crystal Grids</em> uses stone layouts. <em>From Imagination to Reality</em> is about the law of assumption, the idea that you manifest by living in the state of what you want. Two titles are in Spanish, including <em>Secretos ancestrales de manifestaci&oacute;n</em>.',
+               'For money specifically, look at <em>Money Loves Me</em>, <em>Creating Money</em> and <em>21 Days to Become a Money Magnet</em>. If you like to write things down, <em>Manifestation Journal Magick</em> and the <em>Positive Manifestation Journal</em> give you prompts and scripting exercises. Only books whose main title is about manifesting are listed. None of them is financial advice; they are about mindset and practice.']},
     {'key': 'afterlife', 'slug': 'death-dying-and-the-afterlife', 'h1': 'Death, dying and the afterlife', 'rule': _afterlife,
      'title': 'Books on Death, Dying, Grief and the Afterlife',
      'sub': 'Near-death accounts, grief books and teachings on what comes after.',
