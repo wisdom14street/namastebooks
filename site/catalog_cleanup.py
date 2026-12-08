@@ -108,6 +108,17 @@ def step3(t):
     t = sub('3.5_whitespace_trim', r'^[\s\-\.:;]+|[\s\-:;]+$', '', t)
     return t, list(dict.fromkeys(fired))
 
+# ---------------- Curated per-handle overrides ----------------
+OVERRIDES_PATH = os.path.join(HERE, 'catalog_overrides.json')
+_overrides = None
+def overrides():
+    """handle -> {'display_title'?, 'author'?, 'why'} from site/catalog_overrides.json (hand-curated)."""
+    global _overrides
+    if _overrides is None:
+        try: _overrides = json.load(open(OVERRIDES_PATH)).get('overrides', {})
+        except Exception: _overrides = {}
+    return _overrides
+
 def clean_record(title, author, shelf_label, isbn, catalog_authors=frozenset(), handle=""):
     """Apply Steps 1 to 3 to one book. title/author are the current display title and author text.
     Returns dict(title, author, rules, changed). author '' means: show no author line."""
@@ -132,5 +143,11 @@ def clean_record(title, author, shelf_label, isbn, catalog_authors=frozenset(), 
             else: new_author = ''; rules.append('2_unresolved_null')
     t, fired = step3(t)
     rules += fired
+    ov = overrides().get(handle or '')
+    if ov:
+        if 'display_title' in ov and ov['display_title'] != t:
+            t = ov['display_title']; rules.append('override_title')
+        if 'author' in ov and (ov['author'] or '') != new_author:
+            new_author = ov['author'] or ''; rules.append('override_author')
     changed = t != old_title or new_author != old_author or bool(reasons and not old_author)
     return {'title': t, 'author': new_author, 'rules': rules, 'changed': changed, 'dirty': reasons}

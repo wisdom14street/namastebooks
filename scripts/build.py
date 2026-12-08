@@ -4,7 +4,7 @@
   site/sitecopy.py   aisles, product mix rules and all page copy
 Usage: python3 scripts/build.py [--preview] [--site=https://example.com]
 """
-import json, os, re, sys, html, shutil, datetime
+import json, os, re, sys, html, shutil, datetime, glob
 from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, os.path.join(ROOT, 'site')]
@@ -156,6 +156,19 @@ for p in raw:
     x['pickup'] = next((PICKUP[str(v['id'])] for v in avail if PICKUP.get(str(v['id']), {}).get('available')), None)
     products.append(x)
 products.sort(key=lambda x: x['created'], reverse=True)
+# ---- author pages from the CLEANED authors (site/authors.py), replacing the old title-parse "brand" ----
+import authors as AU
+import redirects as RD
+AUTHORS = AU.AuthorIndex()
+for x in products:
+    x['clean_author'] = (C.INFO.get(x['handle'], {}).get('author') or '').strip()
+    AUTHORS.add(x['clean_author'], x['handle'], x['aisle'])
+PAST = RD.load_past_with_live()   # committed site/past_urls.json + live deployed /data/past_urls.json
+AUTHOR_PAGES = AUTHORS.build_pages(RD.previous_author_slugs(PAST))
+for x in products:
+    k = AU.canon_key(x['clean_author']) if x['clean_author'] else ''
+    x['brand'] = AUTHORS.key_page.get(k, '')
+BR.NAME.clear(); BR.NAME.update({s: p['name'] for s, p in AUTHOR_PAGES.items()})
 AISLES = C.AISLES
 AISLE_KEYS = list(AISLES)
 cat_count = Counter(x['aisle'] for x in products)
@@ -244,7 +257,7 @@ def store_ld():
 def ldjson(o): return f'<script type="application/ld+json">{json.dumps(o)}</script>'
 def faq_ld(qas): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": re.sub('<[^>]+>', '', q), "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in qas]}
 def faq_html(qas): return '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in qas) + '</div>'
-def crumbs_ld(items): return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+def crumbs_ld(items): return {"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Breadcrumb", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 def crumbs_html(items): return '<nav class="wrap crumbs" aria-label="Breadcrumb"><ol>' + ''.join(f'<li><a href="{u}">{E(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{E(n)}</li>' for i, (n, u) in enumerate(items)) + '</ol></nav>'
 
 def review_block():
@@ -589,7 +602,7 @@ for x in products:
     p2set = p2_set(x, rel(lambda y: y['base'] in pair_bases and bool(single_vid(y)) and not y['noimg'], n=6) + rel(lambda y: y['aisle'] == x['aisle'] and bool(single_vid(y)) and not y['noimg'], n=6))
     p2tail = '<section class="wrap" data-recent hidden></section>' + p2_sticky(x, v0)
     cr = [('Home', '/'), ('Shop', '/shop/'), (a[0], f'/shop/{a[2]}/'), (x['dtitle'], f"/products/{x['handle']}/")]
-    ld = {"@context": "https://schema.org", "@type": "Product", "name": x['title'], "image": None if x['noimg'] else [img(u, 1200) for u in imgs[:6]], "sku": v0['sku'] or str(v0['id']),
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": x['dtitle'], "image": None if x['noimg'] else [img(u, 1200) for u in imgs[:6]], "sku": v0['sku'] or str(v0['id']),
           "brand": {"@type": "Brand", "name": BR.NAME.get(x['brand'], BRAND)}, "category": a[0], "url": f"{SITE}/products/{x['handle']}/",
           "description": (PR.body_text(orig)[:600] or html.unescape(re.sub('<[^>]+>', '', ' '.join(desc)))),
           "offers": {"@type": "Offer", "price": f"{float(v0['price']):.2f}", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
@@ -611,7 +624,7 @@ for x in products:
     h1sub = C.H1_SUB(S, x) if hasattr(C, 'H1_SUB') else ''
     ohead = getattr(C, 'DESC_HEAD', 'Description')
     body = f'''{crumbs_html(cr)}<section class="wrap pdp" data-handle="{x['handle']}"><div class="gallery">{mainph}{f'<div class="thumbs">{gallery}</div>' if len(imgs)>1 and not x['noimg'] else ''}</div>
-<div class="info"><span class="tag" style="--c:{a[4]}">{E(a[0])}</span><h1>{E(x['dtitle'])}</h1>{f'<p class="h1sub">{h1sub}</p>' if h1sub else ''}<p class="pprice">{cmp_} <span id="price">{money(v0['price'])}</span></p><p class="stock" id="stock"><i></i><span>In stock</span></p>{p2_instore(x)}{opts}{sibs}
+<div class="info"><a class="tag shelftag" href="/shop/{a[2]}/"><span class="shelflab">Shelf:</span> {E(a[0])}</a><h1>{E(x['dtitle'])}</h1>{f'<p class="h1sub">{h1sub}</p>' if h1sub else ''}<p class="pprice">{cmp_} <span id="price">{money(v0['price'])}</span></p><p class="stock" id="stock"><i></i><span>In stock</span></p>{p2_instore(x)}{opts}{sibs}
 <button type="button" class="btn buy" id="buy" data-atc data-v="{v0['id']}" data-h="{x['handle']}" data-t="{E(x['dtitle'])}" data-vt="{E(v0['title']) if len(x['variants']) > 1 else ''}" data-p="{float(v0['price']):.2f}" data-i="{E(img(imgs[0], 400))}" data-c="{x['aisle']}" data-k="{x['base']}">Add to cart</button>
 {p2_badges(True)}{p2set}
 <p class="note">You finish the order on Shopify at namastebookshop.com, picking delivery{" or pickup" if x['pickup'] else ""} and checking everything before you pay.</p>
@@ -652,6 +665,77 @@ page('/cart/', f'Your cart | {BRAND}', f'Your {BRAND} cart. Check out on Shopify
      f'<noscript><p>The cart needs JavaScript. Call <a href="tel:{TEL}">{PHONE}</a> and we will set your order aside.</p></noscript></section>',
      '<meta name="robots" content="noindex">', canonical=False, index=False)
 page('/404.html', f'Page not found | {BRAND}', 'Page not found', f'<section class="wrap prose nf"><p class="eyebrow dark">404</p><h1>{E(C.NOT_FOUND)}</h1><p>{E("This page may have been reshelved or removed.")}</p><form class="nfsearch" action="/shop/" role="search"><label class="sr" for="nfq">Search</label><input id="nfq" name="q" type="search" placeholder="{E(C.SEARCH_PLACEHOLDER)}"><button class="btn" type="submit">Search</button></form><h2>Or browse</h2><div class="chips">{"".join(f"<a class=\"chip\" href=\"/shop/{AISLES[k][2]}/\">{E(AISLES[k][0])}</a>" for k in AISLE_KEYS)}</div><p><a class="btn alt" href="/">Home</a> <a class="btn alt" href="/shop/">Shop everything</a></p></section>', canonical=False, index=False)
+
+# ---- redirect stubs for product / author URLs that disappeared (site/past_urls.json keeps the history) ----
+from bookcls import split_author as _split_author, book_kind as _book_kind
+# pages generated today = files on disk (not sitemap.xml, which PR #30 will stop listing product URLs in)
+_built = set(SITEMAP)
+for _kind in ('products', 'authors'):
+    for _d in glob.glob(os.path.join(DIST, _kind, '*', 'index.html')):
+        _built.add('/' + os.path.relpath(os.path.dirname(_d), DIST).replace(os.sep, '/') + '/')
+_shelf_path = {k: f'/shop/{AISLES[k][2]}/' for k in AISLES}
+# remember spellings from the old title parse and from sold-out books, so old author URLs resolve to the cleaned author
+_raw_by_handle = {p['handle']: p for p in raw}
+for p in raw:
+    if _book_kind(p):
+        AUTHORS.register_variant(_split_author(p['title'].strip())[1])
+        AUTHORS.register_variant(C.INFO.get(p['handle'], {}).get('author') or '')
+for h, e in PAST['products'].items():
+    AUTHORS.register_variant(e.get('author') or '')
+for s, e in PAST['authors'].items():
+    if e.get('name'):
+        k = AU.canon_key(e['name'])
+        AUTHORS.slug_keys[s].add(k)
+def _author_target(author):
+    if not author: return None
+    k = AU.canon_key(author)
+    s = AUTHORS.key_page.get(k)
+    return f'/authors/{s}/' if s else None
+def _shelf_target(shelf):
+    return _shelf_path.get(shelf or '')
+REDIRECTS = []   # (old path, target, label)
+for h, e in sorted(PAST['products'].items()):
+    path = f'/products/{h}/'
+    if path in _built: continue
+    author, shelf, title = e.get('author') or '', e.get('shelf') or '', e.get('title') or h
+    p = _raw_by_handle.get(h)
+    if p is not None and _book_kind(p):
+        i = C.INFO.get(h)
+        if i is None:
+            C.category(p); i = C.INFO.get(h, {})
+        author = i.get('author') or author
+        shelf = i.get('shelf') or shelf
+    tgt = _author_target(author); label = None
+    if tgt: label = f'Books by {BR.NAME.get(tgt.split("/")[2], author)}'
+    if not tgt:
+        tgt = _shelf_target(shelf)
+        if tgt: label = f'{AISLES[shelf][0]} shelf'
+    if not tgt: tgt, label = '/shop/', 'Shop all books'
+    if RD.write_stub(DIST, path, tgt, label, SITE): REDIRECTS.append((path, tgt, label))
+for s, e in sorted(PAST['authors'].items()):
+    path = f'/authors/{s}/'
+    if path in _built: continue
+    tgt = AUTHORS.target_for_slug(s); label = None
+    if tgt and tgt != path: label = f'Books by {BR.NAME.get(tgt.split("/")[2], e.get("name", ""))}'
+    else: tgt = None
+    if not tgt:
+        c = AUTHORS.shelf_for_slug(s)
+        if c:
+            top, n = c.most_common(1)[0]
+            if n * 2 > sum(c.values()) and top in _shelf_path:
+                tgt, label = _shelf_path[top], f'{AISLES[top][0]} shelf'
+    if not tgt: tgt, label = '/authors/', 'Authors A to Z'
+    if RD.write_stub(DIST, path, tgt, label, SITE): REDIRECTS.append((path, tgt, label))
+# grow the persistent list with everything published today (deployed to /data/past_urls.json and read back by the next build)
+_past_out = {'products': dict(PAST['products']), 'authors': dict(PAST['authors'])}
+for x in products:
+    _past_out['products'].setdefault(x['handle'], {'title': x['dtitle'], 'author': x.get('clean_author', ''), 'shelf': x['aisle'], 'source': 'build'})
+for s, pg in AUTHOR_PAGES.items():
+    _past_out['authors'].setdefault(s, {'name': pg['name'], 'source': 'build'})
+_past_out = {'products': dict(sorted(_past_out['products'].items())), 'authors': dict(sorted(_past_out['authors'].items()))}
+json.dump(_past_out, open(os.path.join(DIST, 'data', 'past_urls.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump([{'from': a, 'to': b} for a, b, _ in REDIRECTS], open(os.path.join(DIST, 'data', 'redirects.json'), 'w'), indent=1, ensure_ascii=False)
+print(f'redirect stubs: {len(REDIRECTS)}')
 
 # ---- sitemap / robots / CNAME ----
 open(os.path.join(DIST, '.nojekyll'), 'w').write('')
