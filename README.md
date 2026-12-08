@@ -8,3 +8,10 @@ Spiritual, metaphysical and philosophy bookstore for Namaste Bookshop (Wealth Ed
 - Authors that the title does not carry come from `site/isbn_authors.json` (ISBN to author). Only entries with `"status": "ok"` are used; `review` and `unresolved` entries show no author line. Fill it with `python3 scripts/refresh_isbn_authors.py` (manual, Google Books then Open Library, never in deploy; set `GOOGLE_BOOKS_API_KEY` in the environment, never commit the key), then review the diff before committing. Books without an ISBN may be stored under `by_handle` after a title search.
 - A book with no author shows no author line; the shelf name is never shown in its place.
 - `scripts/test_cleanup.py` is the QA gate in `deploy.yml` (empty or short titles, category words as author). It writes `data/catalog_cleanup_diff.csv` with every book changed that day.
+
+## Reading-list landing pages
+- `site/landing_pages.py` defines extra reading lists that cut across the shelves (for example zodiac-sign books, Vedic astrology, pocket editions, yearly calendars). Each has a hand-written intro and a rule over the title, tags and shelf. A list is published only while at least 12 in-stock cards match.
+- The build tags each card with the lists it belongs to (`l` in `dist/data/catalog.json`), and the page filter in `src/assets/site.js` reads that tag, so the count, "show more" and filters agree.
+- The yearly calendar list follows next year's editions from August. Its URL stays the same.
+- Links: the home page "Reading lists" row, a "Reading lists" block on `/shelves/`, and a "Keep browsing" block under each new list. Every new list is in `sitemap.xml`.
+- `scripts/test_shelves.py` checks the rules (books that must be on or off each list), the path format, intro length and similarity, and the calendar year.

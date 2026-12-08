@@ -12,6 +12,7 @@ from catmap import category
 import brands as BR
 import present as PR
 import sitecopy as C
+import landing_pages as LP   # reading-list landing pages (rules and intros live in site/landing_pages.py)
 # optional per-site overrides (used by non-incense sites such as the crystal market)
 category = getattr(C, 'category', category)
 BR = getattr(C, 'BR', BR)
@@ -214,8 +215,15 @@ def match(x, f):
     if f.get('multi') and not x['multi']: return False
     if f.get('gift') and not x['gift']: return False
     if f.get('q') and not re.search(f['q'], x['title'], re.I): return False
+    if f.get('list') and f['list'] not in x.get('lists', ()): return False   # reading-list landing pages
     return True
 S.match = match
+
+LIST_PAGES = LP.page_defs()
+for x in products:
+    x['lists'] = [P['key'] for P in LIST_PAGES if LP.matches(P, x['title'], x.get('tags', []), x['aisle'])]
+for x in leaders:   # a card stands for its whole group, so it carries every reading list any edition matched
+    x['lists'] = sorted({k for y in x['group'] for k in y.get('lists', ())})
 
 # ---------- html helpers ----------
 def hours_html():
@@ -445,7 +453,8 @@ json.dump({"name": BRAND, "short_name": CFG.get('short_name', BRAND), "start_url
 _RORD = {id(x): i for i, x in enumerate(sorted(leaders, key=lambda x: (x['rank'], x['price'])))}
 compact = [{'h': x['handle'], 't': x['ctitle'], 'a': tag_of(x), 'q': PR.clean_title(x['title']) if x['ctitle'] != x['title'] else '', 'u': 1 if x['pickup'] else 0, 'c': x['aisle'], 'k': x['base'], 'f': x['family'], 'b': x['brand'], 's': x['style'], 'p': x['price'],
             'o': x['compare'] if len(x['group']) == 1 else None, 'n': len(x['group']), 'i': img(x['images'][0], 400), 'v': single_vid(x), 'm': 1 if x['multi'] else 0,
-            'g': 1 if x['gift'] else 0, 'x': 1 if x['noimg'] else 0, 'r': _RORD[id(x)], 'd': max(y['created'] for y in x['group'])[:10]} for x in leaders]
+            'g': 1 if x['gift'] else 0, 'x': 1 if x['noimg'] else 0, 'r': _RORD[id(x)], 'd': max(y['created'] for y in x['group'])[:10],
+            'l': sorted({k for y in x['group'] for k in y.get('lists', ())})} for x in leaders]
 compact = [{k: v for k, v in r.items() if v not in ('', None, 0) or k in ('p', 'v', 'r')} for r in compact]
 json.dump(compact, open(os.path.join(DIST, 'data', 'catalog.json'), 'w'), separators=(',', ':'))
 json.dump({'aisles': {k: {'name': AISLES[k][0], 'slug': AISLES[k][2], 'color': AISLES[k][4]} for k in AISLE_KEYS}, 'fams': FAM_NAME,
@@ -517,7 +526,7 @@ for k in AISLE_KEYS:
     shop_page(f'/shop/{a[2]}/', C.AISLE_TITLE(S, k), C.AISLE_DESC(S, k), a[0], a[3], {'aisle': [k]}, crumbs=[('Home', '/'), ('Shop', '/shop/'), (a[0], f'/shop/{a[2]}/')])
 for L in C.LANDINGS(S):
     if any(match(x, L['filter']) for x in products):
-        shop_page(L['path'], L['title'], L['desc'], L['h1'], L['sub'], L['filter'], L.get('intro', ''), crumbs=[('Home', '/'), (L['h1'], L['path'])])
+        shop_page(L['path'], L['title'], L['desc'], L['h1'], L['sub'], L['filter'], L.get('intro', ''), crumbs=[('Home', '/'), (L['h1'], L['path'])], extra_html=L.get('extra', ''))
 
 # ---- brand pages ----
 def brand_stats(k):

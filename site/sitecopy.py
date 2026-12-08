@@ -237,6 +237,8 @@ def LANDINGS(S):
                   'intro': f'<p class="intro">{E(intro)}</p>'})
     L.append({'path': '/books-under-15/', 'title': 'Spiritual Books Under $15 | Namaste Books', 'desc': 'Paperbacks and pocket editions under $15 from every shelf of Namaste Books.',
               'h1': 'Books under $15', 'sub': 'Paperbacks, pocket books and small editions.', 'filter': {'maxp': 15}})
+    more = _LP.published(S)
+    L = L + _LP.with_footer_links(S, more, L)
     return L
 
 def brand_intro(S, k, st):
@@ -351,7 +353,7 @@ def GUIDES(S):
 
     return [
      {'path': '/shelves/', 'title': 'Every Shelf in the Store', 'desc': f'The {len(S.AISLE_KEYS)} shelves of Namaste Books with what each covers and how many books are on it.', 'h1': 'Every shelf in the store',
-      'html': f'<p class="lead">Start from a subject. Each shelf opens with its most-read titles, then every book on it.</p><ul class="dir shelves">{tiles}</ul>'},
+      'html': f'<p class="lead">Start from a subject. Each shelf opens with its most-read titles, then every book on it.</p><ul class="dir shelves">{tiles}</ul>' + _LP.shelves_section(S, _LP.published(S), LANDINGS(S))},
      {'path': '/new-arrivals/', 'title': 'Just Added', 'desc': 'The books most recently added to Namaste Books, newest first.', 'h1': 'Just added to the shelves', 'wide': True,
       'html': f'<p class="lead">The latest titles to arrive, newest first. This list refreshes every day.</p>{S.grid(_new(S)[:48])}<p><a class="btn" href="/shop/?sort=new">See every book, newest first</a></p>'},
      {'path': '/guide/choosing-your-first-book/', 'title': 'How to Choose Your First Spiritual Book', 'desc': 'Find a first book on tarot, meditation, or yoga philosophy. Compare three reading paths and try a free seven-day tarot practice.', 'h1': 'How to choose your first spiritual book',
@@ -390,6 +392,7 @@ HOME_SECTIONS = []
 
 # ---- presentation pass hooks ----
 import present as _PR
+import landing_pages as _LP
 DESC_MODE = 'book'
 DESC_HEAD = 'About this book'
 PH_LABEL = 'Cover image coming'
