@@ -294,8 +294,26 @@ def footer():
 
 SITEMAP = []
 OG_DEFAULT = SITE + '/og.jpg'
-def page(path, title, desc, body, extra_head='', canonical=True, index=True, og_image=None):
-    url = SITE + path; ogi = og_image if (og_image and path.startswith('/products/') and og_image.startswith('http')) else OG_DEFAULT; ogcard = ogi == OG_DEFAULT
+# Cross-domain canonical (Sahil, Dec 7, 2026): namastebookshop.com ranks for book product pages.
+# Every namastebooks.com product page points rel=canonical, og:url and the Product JSON-LD url at the same
+# handle on namastebookshop.com, and product URLs are left out of sitemap.xml. The pages stay live and indexable.
+# Handles whose namastebookshop.com page returns 404 go in site/canonical_self_handles.json: they keep a
+# self-canonical and stay in the sitemap.
+SHOP_PRODUCT_BASE = SHOP + '/products/'
+def _load_self_canonical():
+    try:
+        d = json.load(open(os.path.join(ROOT, 'site', 'canonical_self_handles.json')))
+        return set(d.get('handles', []) if isinstance(d, dict) else d)
+    except Exception:
+        return set()
+SELF_CANONICAL = _load_self_canonical()
+def product_canonical(handle):
+    """Preferred URL for a product page: the same handle on namastebookshop.com, unless listed as an exception."""
+    if handle in SELF_CANONICAL: return f"{SITE}/products/{handle}/"
+    return f"{SHOP_PRODUCT_BASE}{handle}"
+
+def page(path, title, desc, body, extra_head='', canonical=True, index=True, og_image=None, canonical_url=None, in_sitemap=True):
+    url = canonical_url or SITE + path; ogi = og_image if (og_image and path.startswith('/products/') and og_image.startswith('http')) else OG_DEFAULT; ogcard = ogi == OG_DEFAULT
     ogx = (f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' if ogcard else '') + f'<meta property="og:image:alt" content="{E(BRAND + ': ' + P2C['og_tag'] + '. Inside Namaste Bookshop, 2 W 14th St, NYC') if ogcard else E(title)}"><meta name="twitter:image:alt" content="{E(BRAND) if ogcard else E(title)}">'
     robots = '<meta name="robots" content="noindex,nofollow">' if PREVIEW else ''
     gsv = f'<meta name="google-site-verification" content="{E(GSV)}">' if GSV and path == '/' else ''
@@ -313,7 +331,7 @@ def page(path, title, desc, body, extra_head='', canonical=True, index=True, og_
     out = os.path.join(DIST, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(DIST, path.strip('/'))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w').write(doc)
-    if index and canonical: SITEMAP.append(path)
+    if index and canonical and in_sitemap: SITEMAP.append(path)
 
 def tag_of(x): return C.CARD_TAG(x) if hasattr(C, 'CARD_TAG') else (FAM_NAME.get(x['family']) or AISLES[x['aisle']][0])
 def _card(x, eager=False):
@@ -603,10 +621,10 @@ for x in products:
     p2tail = '<section class="wrap" data-recent hidden></section>' + p2_sticky(x, v0)
     cr = [('Home', '/'), ('Shop', '/shop/'), (a[0], f'/shop/{a[2]}/'), (x['dtitle'], f"/products/{x['handle']}/")]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": x['dtitle'], "image": None if x['noimg'] else [img(u, 1200) for u in imgs[:6]], "sku": v0['sku'] or str(v0['id']),
-          "brand": {"@type": "Brand", "name": BR.NAME.get(x['brand'], BRAND)}, "category": a[0], "url": f"{SITE}/products/{x['handle']}/",
+          "brand": {"@type": "Brand", "name": BR.NAME.get(x['brand'], BRAND)}, "category": a[0], "url": product_canonical(x['handle']),
           "description": (PR.body_text(orig)[:600] or html.unescape(re.sub('<[^>]+>', '', ' '.join(desc)))),
           "offers": {"@type": "Offer", "price": f"{float(v0['price']):.2f}", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
-                     "url": f"{SITE}/products/{x['handle']}/", "seller": {"@type": "Organization", "name": "Wealth Edge Ventures Inc."},
+                     "url": product_canonical(x['handle']), "seller": {"@type": "Organization", "name": "Wealth Edge Ventures Inc."},
                      **({"availableAtOrFrom": {"@id": SITE + '/#store'}} if x['pickup'] else {})}}
     _sku = re.sub(r'[^0-9]', '', v0['sku'] or '')
     if len(_sku) in (8, 12, 13, 14): ld['gtin' + str(len(_sku))] = _sku
@@ -631,7 +649,7 @@ for x in products:
 <div class="desc">{''.join(f'<p>{s}</p>' for s in desc)}</div>{f'<div class="pdesc"><h2>{E(ohead)}</h2>{orig}</div>' if orig else ''}<h2 class="spech">Details</h2><dl class="facts">{''.join(f'<div><dt>{p}</dt><dd>{q}</dd></div>' for p, q in facts)}</dl>{pk}<p class="small"><a href="/shipping/">Shipping</a> &middot; <a href="/returns/">Returns</a></p></div></section>{rows}{p2tail}'''
     seo_title, seo_desc = page_title_desc(x)
     page(f"/products/{x['handle']}/", seo_title, seo_desc or C.PRODUCT_DESC(S, x, v0), body,
-         ldjson(ld) + ldjson(crumbs_ld(cr)) + f'<script>window.NI_PRODUCT={json.dumps({"handle": x["handle"], "cartAttr": CART_ATTR, "shop": SHOP})}</script>', og_image=None if x['noimg'] else img(imgs[0], 1200))
+         ldjson(ld) + ldjson(crumbs_ld(cr)) + f'<script>window.NI_PRODUCT={json.dumps({"handle": x["handle"], "cartAttr": CART_ATTR, "shop": SHOP})}</script>', og_image=None if x['noimg'] else img(imgs[0], 1200), canonical_url=product_canonical(x['handle']), in_sitemap=(x['handle'] in SELF_CANONICAL))
 
 # ---- info pages ----
 def info(path, title, desc, h1, body_html, extra_head='', crumbs=True, wide=False, cr=None):
