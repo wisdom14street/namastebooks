@@ -4,7 +4,7 @@
   site/sitecopy.py   aisles, product mix rules and all page copy
 Usage: python3 scripts/build.py [--preview] [--site=https://example.com]
 """
-import json, os, re, sys, html, shutil, datetime
+import json, os, re, sys, html, shutil, datetime, glob
 from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, os.path.join(ROOT, 'site')]
@@ -668,7 +668,11 @@ page('/404.html', f'Page not found | {BRAND}', 'Page not found', f'<section clas
 
 # ---- redirect stubs for product / author URLs that disappeared (site/past_urls.json keeps the history) ----
 from bookcls import split_author as _split_author, book_kind as _book_kind
+# pages generated today = files on disk (not sitemap.xml, which PR #30 will stop listing product URLs in)
 _built = set(SITEMAP)
+for _kind in ('products', 'authors'):
+    for _d in glob.glob(os.path.join(DIST, _kind, '*', 'index.html')):
+        _built.add('/' + os.path.relpath(os.path.dirname(_d), DIST).replace(os.sep, '/') + '/')
 _shelf_path = {k: f'/shop/{AISLES[k][2]}/' for k in AISLES}
 # remember spellings from the old title parse and from sold-out books, so old author URLs resolve to the cleaned author
 _raw_by_handle = {p['handle']: p for p in raw}

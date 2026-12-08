@@ -112,7 +112,9 @@ if os.path.isdir(DIST):
     for kind, pre in (('products', '/products/'), ('authors', '/authors/')):
         for k in past[kind]:
             p = f'{pre}{k}/'
-            if f'namastebooks.com{p}<' not in sm and p not in stubs:
+            f = os.path.join(DIST, p.strip('/'), 'index.html')
+            built = os.path.exists(f) and 'http-equiv="refresh"' not in open(f).read()
+            if not built and p not in stubs:
                 fail(f'past URL neither built nor redirected: {p}')
     for s in ('dk', 'lo-scarabeo', 'llewellyn', 'amber-lotus-publishing'):
         f = os.path.join(DIST, 'authors', s, 'index.html')
