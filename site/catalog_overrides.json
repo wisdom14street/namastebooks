@@ -1,0 +1,635 @@
+{
+ "_comment": "Curated per-handle display-title / author overrides for namastebooks.com (Phase 1.3 follow-ups). Applied after Steps 1-3 of site/catalog_cleanup.py. Keys are Shopify handles and are never changed. 'display_title' and 'author' are optional; an omitted key leaves the pipeline result alone. 'why' records the evidence. Missing-author picks approved by Sahil on 2026-12-07 (t8s1); those entries carry status \"ok\". Other entries are hand-curated title/byline fixes for messy titles.\n  author_aliases: cleaned-author spellings that are the same person, merged into one author page (display = the name on the right). 'not_authors': publishers/imprints that must not get an author page.",
+ "overrides": {
+  "psychology-of-astro-carto-graphy-by-jim-lewis-author-kenneth-irving": {
+   "display_title": "Psychology of Astro*Carto*Graphy",
+   "author": "Jim Lewis, Kenneth Irving",
+   "why": "Shopify title: '... by Jim Lewis (Author), Kenneth Irving'; approved missing-author review (high): Jim Lewis, Kenneth Irving",
+   "status": "ok"
+  },
+  "tibetan-book-of-the-dead-the-great-liberation-through-hearing-in-the-bardo-by-francesca-fremantle-translator-chogyam-trungpa": {
+   "display_title": "Tibetan Book of the Dead: The Great Liberation through Hearing in the Bardo",
+   "why": "translator credit left in title; author stays Karma Lingpa"
+  },
+  "egyptian-myths-legends-tales-of-heroes-gods-monsters-by-r-j-k-jackson": {
+   "display_title": "Egyptian Myths & Legends: Tales of Heroes, Gods & Monsters",
+   "why": "stray 'By r' byline left in title"
+  },
+  "spirit-horses-2027-wall-calendar-by-tony-stromberg-amber-lotus-publishing": {
+   "display_title": "Spirit Horses 2027 Wall Calendar",
+   "author": "Tony Stromberg",
+   "why": "title names the artist; author slot held the publisher 'Amber Lotus Publishing'"
+  },
+  "tarot-for-introverts-and-empaths-support-and-nurture-your-nature-by-lori-lytle-author-mary-k-greer-foreword": {
+   "display_title": "Tarot for Introverts and Empaths: Support and Nurture Your Nature",
+   "why": "byline + foreword credit left in title"
+  },
+  "ankh-the-shape-of-life-the-sacred-talisman-series-by-the-editors-of-weiser-books-author-lon-milo-duquette-introduction": {
+   "display_title": "Ankh: The Shape of Life (The Sacred Talisman Series)",
+   "why": "byline left in title; 'The Editors of Weiser Books' is a publisher credit, author stays blank; approved missing-author review (medium): The Editors of Weiser Books",
+   "author": "The Editors of Weiser Books",
+   "status": "ok"
+  },
+  "tarot-a-card-a-day-a-practical-and-intuitive-guide-by-lavinia-pinello-author-valeria-menozzi": {
+   "display_title": "Tarot: A Card a Day: A Practical and Intuitive Guide",
+   "author": "Lavinia Pinello, Valeria Menozzi",
+   "why": "Shopify title: '... by Lavinia Pinello (Author), Valeria Menozzi'; approved missing-author review (high): Lavinia Pinello, Valeria Menozzi",
+   "status": "ok"
+  },
+  "search-for-truth-life-and-teachings-of-the-indian-sufi-shaykh-hazrat-maulvi-muhammad-sa-id-khan-r-a": {
+   "display_title": "Search for Truth: Life and Teachings of the Indian Sufi Shaykh",
+   "author": "Shaykh Azad Rasool",
+   "why": "Shopify title: '... By Shaykh Azad Rasool (r.a.)'; approved missing-author review (medium): Shaykh Azad Rasool",
+   "status": "ok"
+  },
+  "precious-treasury-of-the-dharmadhatu-khangsar-tenpai-wangchuks-collected-works-by-longchenpa-author-khangsar-wangchuk": {
+   "display_title": "Precious Treasury of the Dharmadhatu: Khangsar Tenpai Wangchuks Collected Works",
+   "why": "byline left in title"
+  },
+  "yin-yoga-meditation-by-sagel-urlacher-author": {
+   "display_title": "Yin Yoga & Meditation",
+   "author": "Sagel Urlacher",
+   "why": "Shopify title: '... by Sagel Urlacher (Author)'; approved missing-author review (high): Sagel Urlacher",
+   "status": "ok"
+  },
+  "lyrical-dharma-hip-hop-as-mindfulness-by-born-i-author-ofosu-jones-quartey": {
+   "display_title": "Lyrical Dharma: Hip-Hop as Mindfulness",
+   "why": "byline left in title"
+  },
+  "blossom-awakening-the-life-and-poetry-of-wandering-monk-saigyo-by-saigyo-author-peter-levitt": {
+   "display_title": "Blossom Awakening: The Life and Poetry of Wandering Monk Saigyo",
+   "why": "byline left in title"
+  },
+  "human-akash-a-discovery-of-the-blueprint-within-by-monika-muranyi-author-kryon": {
+   "display_title": "Human Akash: A Discovery of the Blueprint Within",
+   "why": "byline left in title"
+  },
+  "osogbo-speaking-to-the-spirits-of-misfortune-by-ochani-lele": {
+   "display_title": "Osogbo: Speaking to the Spirits of Misfortune",
+   "why": "byline left in title"
+  },
+  "angels-in-waiting-how-to-reach-out-to-your-guardian-angels-and-spirit-guides-by-robbie-holz-with-judy-katz": {
+   "display_title": "Angels in Waiting: How to Reach Out to Your Guardian Angels and Spirit Guides",
+   "why": "byline left in title"
+  },
+  "a-course-in-miracles-combined-volume-by-helen-schucman-foundation-for-inner-peace-1": {
+   "display_title": "A Course in Miracles: Combined Volume",
+   "author": "Helen Schucman",
+   "why": "Shopify title: '... by Helen Schucman (Foundation for Inner Peace)'; approved missing-author review (medium): Helen Schucman",
+   "status": "ok"
+  },
+  "a-course-in-miracles-combined-volume-by-helen-schucman-foundation-for-inner-peace": {
+   "display_title": "A Course in Miracles: Combined Volume",
+   "author": "Helen Schucman",
+   "why": "Shopify title: '... by Helen Schucman (Foundation for Inner Peace)'; approved missing-author review (medium): Helen Schucman",
+   "status": "ok"
+  },
+  "a-course-in-miracles-combined-volume-by-foundation-for-inner-peace-original-text-by-helen-schucman": {
+   "display_title": "A Course in Miracles: Combined Volume",
+   "why": "publisher/byline credit left in title"
+  },
+  "a-point-of-beauty-true-stories-of-holding-on-and-letting-go-by-the-moth-editor-foreword-by-mike-birbiglia": {
+   "display_title": "A Point of Beauty: True Stories of Holding On and Letting Go",
+   "author": "The Moth",
+   "why": "Shopify title: '... by The Moth (editor; foreword by Mike Birbiglia)'; foreword writer removed from author"
+  },
+  "tao-te-ching-by-lao-tzu-translated-by-stephen-mitchell": {
+   "display_title": "Tao Te Ching",
+   "author": "Lao Tzu",
+   "why": "Shopify title: 'Tao Te Ching by Lao Tzu (translated by Stephen Mitchell)'; approved missing-author review (high): Lao Tzu",
+   "status": "ok"
+  },
+  "lao-tzu-s-tao-te-ching-by-lao-tzu-translated-by-chao-hsiu-chen": {
+   "display_title": "Lao Tzu’s Tao Te Ching",
+   "author": "Lao Tzu",
+   "why": "Shopify title: '... by Lao Tzu — translated by Chao-Hsiu Chen'; approved missing-author review (high): Lao Tzu",
+   "status": "ok"
+  },
+  "the-art-of-war-by-sun-tzu-vintage-classics-edition-translated-by-peter-harris": {
+   "display_title": "The Art of War (Vintage Classics Edition)",
+   "author": "Sun Tzu",
+   "why": "Shopify title: 'The Art of War by Sun Tzu (Vintage Classics edition translated by Peter Harris)'; approved missing-author review (high): Sun Tzu",
+   "status": "ok"
+  },
+  "the-art-of-war-gilded-pocket-edition-arcturus-ornate-classics-by-sun-tzu-translated-by-lionel-giles": {
+   "display_title": "Art of War: Gilded Pocket Edition (Arcturus Ornate Classics)",
+   "why": "translator credit left in title"
+  },
+  "the-art-of-war-by-sun-tzu-penguin-classics-edition-edited-and-translated-by-john-minford": {
+   "display_title": "The Art of War (Penguin Classics Edition)",
+   "author": "Sun Tzu",
+   "why": "Shopify title: 'The Art of War by Sun Tzu (Penguin Classics edition edited and translated by John Minford)'; approved missing-author review (high): Sun Tzu",
+   "status": "ok"
+  },
+  "the-art-of-war-by-sun-tzu-penguin-great-ideas-edition-translated-by-john-minford": {
+   "display_title": "The Art of War (Penguin Great Ideas Edition)",
+   "author": "Sun Tzu",
+   "why": "Shopify title: 'The Art of War by Sun Tzu (Penguin Great Ideas edition, translated by John Minford)'; approved missing-author review (high): Sun Tzu",
+   "status": "ok"
+  },
+  "the-art-of-war-by-sun-tzu-translated-by-thomas-cleary": {
+   "display_title": "The Art of War",
+   "author": "Sun Tzu",
+   "why": "Shopify title: 'The Art of War by Sun Tzu (translated by Thomas Cleary)'; approved missing-author review (high): Sun Tzu",
+   "status": "ok"
+  },
+  "the-art-of-peace-by-morihei-ueshiba-translated-edited-by-john-stevens": {
+   "display_title": "The Art of Peace",
+   "author": "Morihei Ueshiba",
+   "why": "Shopify title: 'The Art of Peace by Morihei Ueshiba (translated & edited by John Stevens)'; approved missing-author review (high): Morihei Ueshiba",
+   "status": "ok"
+  },
+  "the-analects-of-confucius-by-confucius-translated-by-arthur-waley": {
+   "display_title": "The Analects of Confucius",
+   "why": "translator credit left in title"
+  },
+  "the-analects-of-confucius-a-philosophical-translation-by-roger-t-ames-and-henry-rosemont-jr": {
+   "display_title": "The Analects of Confucius: A Philosophical Translation",
+   "why": "dangling ', translated' left in title"
+  },
+  "meditations-on-design-reinventing-your-home-with-style-and-simplicity-by-john-wheatman-photographs-by-david-wakely": {
+   "display_title": "Meditations on Design: Reinventing Your Home With Style and Simplicity",
+   "why": "photo credit left in title"
+  },
+  "the-book-of-five-rings-deluxe-slipcase-edition-by-miyamoto-musashi-translated-by-victor-harris": {
+   "display_title": "Book of Five Rings: Deluxe Slipcase Edition",
+   "why": "translator credit left in title"
+  },
+  "the-book-of-five-rings-by-miyamoto-musashi-translated-by-william-scott-wilson": {
+   "display_title": "Book of Five Rings",
+   "author": "Miyamoto Musashi",
+   "why": "Shopify title: 'Book of Five Rings by Miyamoto Musashi (translated by William Scott Wilson)'; approved missing-author review (high): Miyamoto Musashi",
+   "status": "ok"
+  },
+  "the-essential-teachings-of-zen-master-hakuin-a-translation-of-the-sokko-roku-kaien-fusetsu-by-hakuin-ekaku-translated-by-norman-waddell": {
+   "display_title": "The Essential Teachings of Zen Master Hakuin: A Translation of the Sokko‑roku Kaien‑fusetsu",
+   "author": "Hakuin Ekaku",
+   "why": "Shopify title: '... by Hakuin Ekaku (translated by Norman Waddell)'; author slot held the translator"
+  },
+  "ancestral-energy-healing-a-guidebook-by-shelley-a-kaehr-ph-d-foreword-by-cyndi-dale": {
+   "display_title": "Ancestral Energy Healing: A Guidebook",
+   "author": "Shelley A. Kaehr",
+   "why": "foreword credit left in title; foreword writer removed from author"
+  },
+  "ancestral-grimoire-connect-with-the-wisdom-of-the-ancestors-through-tarot-oracles-and-magic-by-nancy-hendrickson-foreword-by-benebell-wen": {
+   "display_title": "Ancestral Grimoire: Connect with the Wisdom of the Ancestors through Tarot, Oracles, and Magic",
+   "author": "Nancy Hendrickson",
+   "why": "foreword credit left in title; foreword writer removed from author"
+  },
+  "tarot-disassembled-guidebook-deconstructing-the-symbols-of-the-major-and-minor-arcana-by-jennifer-cooper-steidley-foreword-by-theresa-reed": {
+   "display_title": "Tarot Disassembled Guidebook: Deconstructing the Symbols of the Major and Minor Arcana",
+   "author": "Jennifer Cooper Steidley",
+   "why": "foreword credit left in title; foreword writer removed from author"
+  },
+  "native-healer-initiation-into-an-ancient-art-by-medicine-grizzlybear-robert-g-lake": {
+   "display_title": "Native Healer: Initiation into an Ancient Art",
+   "why": "byline left in title"
+  },
+  "soul-growth-astrology-a-workbook-for-realizing-your-heart-s-true-desires-by-molly-mccord-foreword-by-theresa-reed": {
+   "display_title": "Soul Growth Astrology: A Workbook for Realizing Your Heart’s True Desires",
+   "author": "Molly McCord",
+   "why": "foreword credit left in title; foreword writer removed from author"
+  },
+  "psychedelic-cannabis-therapeutic-methods-and-unique-blends-to-treat-trauma-and-transform-consciousness-by-daniel-mcqueen-foreword-by-stephen-gray": {
+   "display_title": "Psychedelic Cannabis: Therapeutic Methods and Unique Blends to Treat Trauma and Transform Consciousness",
+   "author": "Daniel McQueen",
+   "why": "foreword credit left in title; foreword writer removed from author"
+  },
+  "astrology-for-initiates-astrological-secrets-of-the-western-mystery-tradition-by-papus-translated-by-j-lee-lehman": {
+   "display_title": "Astrology for Initiates: Astrological Secrets of the Western Mystery Tradition",
+   "why": "translator credit left in title"
+  },
+  "herbana-witch-a-year-in-the-forest-working-with-herbs-barks-mushrooms-roots-and-flowers-by-cecilia-lattari-illustrated-by-alice-guidi": {
+   "display_title": "Herbana Witch: A Year in the Forest (Working with Herbs, Barks, Mushrooms, Roots, and Flowers)",
+   "author": "Cecilia Lattari",
+   "why": "illustrator credit left in title; illustrator removed from author"
+  },
+  "an-apostate-s-guide-to-witchcraft-finding-freedom-through-magic-by-moss-matthey-foreword-by-mhara-starling": {
+   "display_title": "An Apostate’s Guide to Witchcraft: Finding Freedom Through Magic",
+   "author": "Moss Matthey",
+   "why": "foreword credit left in title; foreword writer removed from author"
+  },
+  "near-death-experience-in-ancient-civilizations-the-origins-of-the-world-s-afterlife-beliefs-by-gregory-shushan-foreword-by-john-tait": {
+   "display_title": "Near‑Death Experience in Ancient Civilizations: The Origins of the World’s Afterlife Beliefs",
+   "why": "foreword credit left in title"
+  },
+  "signs-symbols-an-illustrated-guide-to-their-origins-and-meanings-by-dk-miranda-bruce-mitford": {
+   "display_title": "Signs & Symbols: An Illustrated Guide to Their Origins and Meanings",
+   "author": "DK",
+   "why": "Shopify title: '... by DK (Miranda Bruce-Mitford)'; DK is the publisher, Miranda Bruce-Mitford the writer; approved missing-author review (medium): DK",
+   "status": "ok"
+  },
+  "rumi-s-little-book-of-life-the-garden-of-the-soul-the-heart-and-the-spirit-by-jalal-ad-din-rumi-translated-by-maryam-mafi-azima-melita-kolin": {
+   "display_title": "Rumi’s Little Book of Life: The Garden of the Soul, the Heart, and the Spirit",
+   "why": "translator credit left in title"
+  },
+  "rumi-s-little-book-of-love-150-poems-that-speak-to-the-heart-by-rumi-translated-by-maryam-mafi-azima-melita-kolin": {
+   "display_title": "Rumi’s Little Book of Love: 150 Poems That Speak to the Heart",
+   "why": "translator credit left in title"
+  },
+  "rumi-s-little-book-of-wisdom-by-jalal-ad-din-rumi-translated-by-maryam-mafi": {
+   "display_title": "Rumi’s Little Book of Wisdom",
+   "author": "Rumi",
+   "why": "Shopify title: '... by Jalāl ad-Dīn Rūmī (translated by Maryam Mafi)'; approved missing-author review (high): Rumi",
+   "status": "ok"
+  },
+  "devata-gods-and-goddesses-of-hindu-by-a-recluse-of-vindhyachala": {
+   "display_title": "Devata: Gods and Goddesses of Hindu",
+   "why": "byline 'by a recluse of Vindhyachala' left in title"
+  },
+  "the-flame-of-love-rumis-100-most-passionate-poems-by-rumi-translated-by-muhammad-ali-mojaradi": {
+   "display_title": "The Flame of Love: Rumi's 100 Most Passionate Poems",
+   "author": "Rumi",
+   "why": "translator credit left in title; translator removed from author"
+  },
+  "love-is-a-stranger-selected-lyric-poetry-of-jalaluddin-rumi-by-mevlana-jalaluddin-rumi-translated-by-kabir-helminski": {
+   "display_title": "Love Is a Stranger: Selected Lyric Poetry of Jalaluddin Rumi",
+   "why": "translator credit left in title"
+  },
+  "photographs-of-sri-ramakrishna-sarada-devi-by-swami-vidyatmananda-john-yale-and-dr-purba-sengupta": {
+   "display_title": "Photographs of Sri Ramakrishna – Sarada Devi",
+   "author": "Swami Vidyatmananda",
+   "why": "Shopify title: '... by Swami Vidyatmananda (John Yale) and Dr. Purba Sengupta'; approved missing-author review (high): Swami Vidyatmananda",
+   "status": "ok"
+  },
+  "the-heart-of-the-qur-an-an-introduction-to-islamic-spirituality-by-lex-hixon-foreword-by-neil-douglas-klotz": {
+   "display_title": "The Heart of the Qur’an: An Introduction to Islamic Spirituality",
+   "why": "foreword credit left in title"
+  },
+  "gold-by-rumi-edited-translated-by-haleh-liza-gafori": {
+   "display_title": "Gold by Rumi",
+   "author": "Rumi",
+   "why": "'Gold by Rumi' is the book title; '(edited & translated by Haleh Liza Gafori)' is a credit; approved missing-author review (high): Rumi",
+   "status": "ok"
+  },
+  "the-perfumed-garden-by-captain-sir-richard-f-burton": {
+   "display_title": "The Perfumed Garden",
+   "author": "al-Nafzawi",
+   "why": "Shopify title: 'The Perfumed Garden by al-Nafzawi, translated by Richard F. Burton'; author slot held the translator"
+  },
+  "ayurvedic-healing-a-comprehensive-guide-by-dr-david-frawley-pandit-vamadeva-shastri": {
+   "display_title": "Ayurvedic Healing: A Comprehensive Guide",
+   "why": "byline left in title"
+  },
+  "letters-from-the-yoga-masters-teachings-revealed-through-correspondence-from-paramhansa-yogananda-ramana-maharshi-swami-sivananda-and-others-by-marion-mugs-mcconnell": {
+   "display_title": "Letters from the Yoga Masters: Teachings Revealed through Correspondence",
+   "author": "Marion (Mugs) McConnell",
+   "why": "Shopify title: '... by Marion (Mugs) McConnell'; author slot mixed in the letter writers"
+  },
+  "the-book-of-enoch-the-prophet-with-introductions-by-r-a-gilbert-and-lon-milo-duquette-by-r-h-charles": {
+   "display_title": "The Book of Enoch the Prophet",
+   "why": "introduction credit left in title"
+  },
+  "chakras-en-la-practica-chamanica": {
+   "display_title": "Chakras en la practica chamanica: Ocho etapas de sanacion y transformacion",
+   "why": "stray 'By y' byline left in title"
+  },
+  "bodhisattva-path-commentary-on-the-vimalakirti-and-ugrapariprccha-sutras-by-thich-nhat-hanh": {
+   "display_title": "Bodhisattva Path: Commentary on the Vimalakirti and Ugrapariprccha Sutras",
+   "why": "byline left in title"
+  },
+  "happiness-essential-mindfulness-practices-by-thich-nhat-hanh": {
+   "display_title": "Happiness: Essential Mindfulness Practices",
+   "why": "byline left in title"
+  },
+  "beginner-s-guide-to-karma-how-to-live-with-less-negativity-and-more-peace-by-lama-rinpoche-lhanang": {
+   "display_title": "Beginner’s Guide to Karma: How to Live with Less Negativity and More Peace",
+   "why": "byline left in title"
+  },
+  "brushing-the-spirit-art-by-charan-sharma-foreward-by-donald-kuspit": {
+   "display_title": "Brushing the Spirit",
+   "author": "Charan Sharma",
+   "why": "Shopify title: 'Brushing the Spirit Art by Charan Sharma/ Foreward by Donald Kuspit'; approved missing-author review (high): Charan Sharma",
+   "status": "ok"
+  },
+  "zen-flesh-zen-bones-dis-a-collection-of-zen-and-pre-zen-writings": {
+   "display_title": "Zen Flesh, Zen Bones: A Collection of Zen and Pre-Zen Writings",
+   "why": "stray 'DIS' (discontinued marker) and byline left in title"
+  },
+  "teachings-of-buddha": {
+   "display_title": "Teachings of Buddha (Shambhala Pocket Classics)",
+   "author": "Jack Kornfield",
+   "why": "Shopify title: 'Teachings of Buddha Shambhala Pocket Classics By: Jack Kornfield'; approved missing-author review (high): Jack Kornfield (editor)",
+   "status": "ok"
+  },
+  "bhagavad-gita-eknath-easwaran": {
+   "display_title": "The Bhagavad Gita",
+   "author": "Eknath Easwaran",
+   "why": "Shopify title: 'The Bhagavad Gita Translated by: Eknath Easwaran'; fixes the Gita reading list attribution; approved missing-author review (high): Eknath Easwaran",
+   "status": "ok"
+  },
+  "yoga-sutra-hartranft": {
+   "display_title": "Yoga-Sutra of Patanjali: A New Translation with Commentary",
+   "why": "translator credit 'by: Chip Hartranft' left in title"
+  },
+  "witch-s-way-h-a-guide-to-modern-day-spellcraft-nature-magick-and-divination-by-shawn-robbins-by-leanna-greenaway": {
+   "author": "Shawn Robbins, Leanna Greenaway",
+   "why": "author slot had a glued 'By'"
+  },
+  "crystal-witch-h-the-magickal-way-to-calm-and-heal-the-body-mind-and-spirit-by-leanna-greenaway-by-shawn-robbins": {
+   "author": "Leanna Greenaway, Shawn Robbins",
+   "why": "author slot had a glued 'By'"
+  },
+  "complete-book-of-tarot-spreads-includes-122-layouts-by-evelin-burger-by-johannes-fiebig": {
+   "author": "Evelin Burger, Johannes Fiebig",
+   "why": "author slot had a glued 'By'"
+  },
+  "art-soul-paintings-by-autumn-skye-by-autumn-skye": {
+   "author": "Autumn Skye",
+   "why": "author slot repeated the name around 'by'"
+  },
+  "maia-toll-s-wild-wisdom-companion-a-guided-journey-into-the-mystical-rhythms-of-the-natural-world-season-by-season-by-maia-toll": {
+   "display_title": "Maia Toll’s Wild Wisdom Companion: A Guided Journey into the Mystical Rhythms of the Natural World, Season by Season",
+   "author": "Maia Toll",
+   "why": "old parser split at 'Season by Season'"
+  },
+  "the-wisdom-of-not-knowing-discovering-a-life-of-wonder-by-embracing-uncertainty-by-estelle-frankel": {
+   "display_title": "The Wisdom of Not Knowing: Discovering a Life of Wonder by Embracing Uncertainty",
+   "author": "Estelle Frankel",
+   "why": "old parser split the subtitle 'by Embracing Uncertainty' off as the author"
+  },
+  "the-dayspring-of-douth": {
+   "display_title": "The Dayspring of Youth",
+   "why": "title typo in Shopify (Douth -> Youth); approved missing-author review: no author line",
+   "author": "",
+   "status": "ok"
+  },
+  "the-chalire-of-ecstasy": {
+   "display_title": "The Chalice of Ecstasy",
+   "why": "title typo in Shopify (Chalire -> Chalice); approved missing-author review (high): Frater Achad",
+   "author": "Frater Achad",
+   "status": "ok"
+  },
+  "the-dao-de-jing-laozi-s-book-of-life-a-new-translation-from-the-ancient-chinese-by-j-h-huang": {
+   "display_title": "The Dao De Jing: Laozi’s Book of Life",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "the-egyptian-book-of-the-dead-deluxe-slipcase-edition-by-e-a-wallis-budge": {
+   "display_title": "Egyptian Book of the Dead: Deluxe Slipcase Edition",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "the-egyptian-book-of-the-dead-gilded-pocket-edition-by-e-a-wallis-budge": {
+   "display_title": "Egyptian Book of the Dead: Gilded Pocket Edition",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "the-egyptian-book-of-the-dead-the-papyrus-of-ani-in-the-british-museum-by-e-a-wallis-budge": {
+   "display_title": "Egyptian Book of the Dead: The Papyrus of Ani in the British Museum",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "rumi-in-the-arms-of-the-beloved-by-jonathan-star": {
+   "display_title": "Rumi: In the Arms of the Beloved",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "hafiz-s-little-book-of-life-hafiz-translated-by-erfan-mojib-gary-gach": {
+   "display_title": "Hafiz’s Little Book of Life",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "tibetan-book-of-the-dead-first-complete-translation-by-dalai-lama": {
+   "display_title": "Tibetan Book of the Dead: First Complete Translation",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "dhammapada-the-sayings-of-the-buddha": {
+   "display_title": "Dhammapada: The Sayings of the Buddha (Shambhala Pocket Classics)",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "the-little-book-of-zen-healing-japanese-rituals-for-beauty-harmony-and-love-by-paula-arai": {
+   "display_title": "Little Book of Zen Healing: Japanese Rituals for Beauty, Harmony, and Love",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "hope-the-autobiography-by-pope-francis": {
+   "display_title": "Hope: The Autobiography",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "you-are-here-by-thich-nhat-hanh": {
+   "display_title": "You Are Here: Discovering the Magic of the Present Moment",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "zen-mind-beginners-mind-informal-talks-on-zen-meditation-and-practice-shambhala-library-by-shunryu-suzuki": {
+   "display_title": "Zen Mind, Beginner's Mind: Informal Talks on Zen Meditation and Practice (Shambhala Library)",
+   "why": "dangling ', translated' or binding marker 'HC' left in display title"
+  },
+  "life-in-time-space-how-you-got-here-and-what-to-do-about-it": {
+   "author": "",
+   "why": "approved missing-author review: no author line",
+   "status": "ok"
+  },
+  "odysseus-myths-gods-immortals-new-ancient-greek-tales": {
+   "author": "",
+   "why": "approved missing-author review: no author line",
+   "status": "ok"
+  },
+  "2027-wemoon-datebook-moon-calendar-astrological-planner": {
+   "author": "Mother Tongue Ink",
+   "status": "ok",
+   "why": "approved missing-author review (medium): Mother Tongue Ink"
+  },
+  "27-lunar-calendar-dedicated-to-the-goddess-in-her-many-guises-2027": {
+   "author": "Nancy F.W. Passmore",
+   "status": "ok",
+   "why": "approved missing-author review (high): Nancy F.W. Passmore (editor)"
+  },
+  "llewellyns-2027-witches-spell-a-day-almanac": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-witches-datebook": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-witches-companion-community-connection-belonging": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-witches-calendar": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-tarot-calendar-insights-spreads-tips": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-magical-mystical-cats-calendar": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-daily-planetary-guide-complete-astrology-at-a-glance": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-astrological-pocket-planner-daily-ephemeris-aspectarian-2026-2028": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "llewellyns-2027-astrological-calendar": {
+   "author": "Llewellyn",
+   "status": "ok",
+   "why": "approved missing-author review (high): Llewellyn"
+  },
+  "a-history-of-horror-fear-and-the-uncanny-by-dk": {
+   "author": "DK",
+   "status": "ok",
+   "why": "approved missing-author review (high): DK"
+  },
+  "essential-book-of-dreams-elements-arcturus-publishing": {
+   "author": "Pamela Ball",
+   "status": "ok",
+   "why": "approved missing-author review (high): Pamela Ball"
+  },
+  "light-on-the-path": {
+   "author": "Mabel Collins",
+   "status": "ok",
+   "why": "approved missing-author review (high): Mabel Collins"
+  },
+  "kjv-holy-bible-gift-edition-king-james-version-faux-leather-flexible-cover-blossom-pink-floral-kjv-gift-editions": {
+   "author": "",
+   "why": "approved missing-author review: no author line",
+   "status": "ok"
+  },
+  "endless-apocalypse-short-stories-gothic-fantasy-series-by-flame-tree-publishing-editor-curator": {
+   "author": "",
+   "why": "approved missing-author review: no author line",
+   "status": "ok"
+  },
+  "sun-signs-sasha-fenton-jonathan-dee": {
+   "author": "Sasha Fenton, Jonathan Dee",
+   "status": "ok",
+   "why": "approved missing-author review (high): Sasha Fenton, Jonathan Dee"
+  },
+  "afa-tables-of-houses-koch-system": {
+   "author": "Astro Numeric Service",
+   "status": "ok",
+   "why": "approved missing-author review (medium): Astro Numeric Service"
+  },
+  "lead-us-to-light-volume-2": {
+   "author": "Mata Amritanandamayi (Amma)",
+   "status": "ok",
+   "why": "approved missing-author review (medium): Mata Amritanandamayi (Amma)"
+  },
+  "the-islam-book-by-dk": {
+   "author": "DK",
+   "status": "ok",
+   "why": "approved missing-author review (high): DK"
+  },
+  "book-4-aleister-crowley": {
+   "author": "Aleister Crowley",
+   "status": "ok",
+   "why": "approved missing-author review (high): Aleister Crowley"
+  },
+  "diploma-in-yoga-education": {
+   "author": "",
+   "why": "approved missing-author review: no author line",
+   "status": "ok"
+  },
+  "abstracts-and-bibliography-of-articles-on-yoga-from-kaivalydhama": {
+   "author": "Kaivalyadhama",
+   "status": "ok",
+   "why": "approved missing-author review (medium): Kaivalyadhama (M. V. Bhole et al., compilers)"
+  },
+  "signos-y-simbolos-guia-ilustrada-de-su-origen-y-significado": {
+   "author": "DK",
+   "status": "ok",
+   "why": "approved missing-author review (high): DK"
+  },
+  "the-13-virtues-of-benjamin-franklin": {
+   "author": "",
+   "why": "approved missing-author review: no author line",
+   "status": "ok"
+  },
+  "ashokes-soul-in-yogic-prose": {
+   "author": "Ashoke Kumar Chatterjee",
+   "status": "ok",
+   "why": "approved missing-author review (high): Ashoke Kumar Chatterjee"
+  },
+  "ganga-safari": {
+   "author": "Mahamaya Devi Dasi",
+   "status": "ok",
+   "why": "approved missing-author review (high): Mahamaya Devi Dasi"
+  },
+  "lalitamba-an-uplifting-literary-experience-no-1": {
+   "author": "Swamini Sri Lalitambika Devi",
+   "status": "ok",
+   "why": "approved missing-author review (medium): Swamini Sri Lalitambika Devi (editor)"
+  },
+  "sri-aurobindo-essays-on-the-gita": {
+   "author": "Sri Aurobindo",
+   "status": "ok",
+   "why": "approved missing-author review (high): Sri Aurobindo"
+  },
+  "in-praise-of-the-goddess": {
+   "author": "Devadatta Kali",
+   "status": "ok",
+   "why": "approved missing-author review (high): Devadatta Kali"
+  },
+  "la-mujer-medicina-el-oraculo-estuche-libro-mas-cartas-spanish-edition": {
+   "author": "Catherine Maillard",
+   "status": "ok",
+   "why": "approved missing-author review (high): Catherine Maillard"
+  },
+  "collected-works-of-aleister-crowley-volume-2": {
+   "author": "Aleister Crowley",
+   "status": "ok",
+   "why": "approved missing-author review (high): Aleister Crowley"
+  },
+  "dracones-loqui-oracle": {
+   "author": "Ravynne Phelan",
+   "status": "ok",
+   "why": "approved missing-author review (high): Ravynne Phelan"
+  },
+  "zodiac-tarot-deck-book-set": {
+   "author": "Cecilia Lattari",
+   "status": "ok",
+   "why": "approved missing-author review (high): Cecilia Lattari"
+  },
+  "bhagavad-gita-ravi-ravindra": {
+   "author": "",
+   "why": "approved missing-author review: no author line (shelf check needed)",
+   "status": "ok"
+  },
+  "yogiraj-gita-chatterjee": {
+   "author": "Ashoke Kumar Chatterjee",
+   "status": "ok",
+   "why": "approved missing-author review (high): Ashoke Kumar Chatterjee (editor)"
+  },
+  "pranas-words-ashoke-chatterjee": {
+   "author": "Ashoke Kumar Chatterjee",
+   "status": "ok",
+   "why": "approved missing-author review (high): Ashoke Kumar Chatterjee"
+  },
+  "inspiration-tarot": {
+   "author": "Gail Fairfield, Patti Provo",
+   "status": "ok",
+   "why": "approved missing-author review (high): Gail Fairfield, Patti Provo"
+  }
+ },
+ "author_aliases": {
+  "Louise L. Hay": "Louise Hay",
+  "J. Krishnamurti": "Jiddu Krishnamurti",
+  "J Krishnamurti": "Jiddu Krishnamurti",
+  "Arthur Edward Waite": "A. E. Waite",
+  "Alan B Wallace": "B. Alan Wallace"
+ },
+ "not_authors": [
+  "DK",
+  "Lo Scarabeo",
+  "Amber Lotus Publishing",
+  "Adams Media",
+  "Running Press",
+  "The Editors of Hay House",
+  "The Editors of Weiser Books",
+  "Yoga Journal",
+  "Anonymous",
+  "Urantia Foundation",
+  "Llewellyn",
+  "Mother Tongue Ink",
+  "Astro Numeric Service",
+  "Kaivalyadhama"
+ ]
+}

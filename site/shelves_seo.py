@@ -359,7 +359,7 @@ SHELVES = {
    'lists': ['learning-tarot'],
    'copy': [
      '<p>The book and deck sets shelf has {n} boxed sets where a full book comes with its own deck of tarot or oracle cards.</p>',
-     '<p>These sets suit someone who wants a deck and a guide written for it together. The book usually explains each card, suggests spreads and gives background on the deck’s theme, whether that is mythology, angels, animals or another tradition.</p>',
+     '<p>These sets suit someone who wants a deck and a guide written for it together. The book usually explains each card, suggests spreads and gives background on the deck’s theme, whether that is mythology, angels, animals or another tradition. Because the cards and the book were made to work together, a set can be an easier first purchase than a deck and a separate guide.</p>',
      '<p>{notable}</p>',
      '<p>Books about tarot without a deck are on <a href="/shop/tarot-books/">Tarot Books</a>, including our <a href="/reading-list/learning-tarot/">Learning tarot</a> reading list.</p>'],
  },
