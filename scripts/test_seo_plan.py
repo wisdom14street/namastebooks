@@ -24,6 +24,10 @@ def fail(msg): fails.append(msg)
 def read(p): return open(p, encoding='utf-8').read()
 prod_pages = {os.path.basename(os.path.dirname(p)): p for p in glob.glob(os.path.join(DIST, 'products', '*', 'index.html'))}
 books = {h: p for h, p in prod_pages.items() if h not in EXCL}
+# redirect stubs (meta refresh) are not book pages: removed non-books here, past-URL redirects from PR #31
+REFRESH = re.compile(r'<meta[^>]*http-equiv=["\']refresh["\']')
+_stubs = {h for h, p in books.items() if REFRESH.search(read(p))}
+books = {h: p for h, p in books.items() if h not in _stubs}
 
 # 1. orphans
 linked = {}

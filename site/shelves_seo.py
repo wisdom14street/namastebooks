@@ -312,7 +312,7 @@ SHELVES = {
    'lists': [],
    'copy': [
      '<p>This shelf holds {n} books on strategy and leadership, including classical texts on military strategy and modern books on strategic thinking.</p>',
-     '<p>Classics such as Sun Tzu’s The Art of War appear here in translation and commentary, alongside books that apply strategic ideas to leadership and decision-making. A self-help book or a religious practice manual stays on its own shelf.</p>',
+     '<p>Classics such as Sun Tzu’s The Art of War appear here in translation and commentary, alongside books that apply strategic ideas to leadership and decision-making. A self-help book or a religious practice manual stays on its own shelf. Readers come here for classics of strategy, for books on planning and negotiation, and for titles on how leaders make decisions under pressure.</p>',
      '<p>{notable}</p>',
      '<p>Taoist philosophy is on <a href="/shop/feng-shui-chinese-wisdom-books/">Taoism, Feng Shui &amp; Chinese Wisdom</a>.</p>'],
  },
