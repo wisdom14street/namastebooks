@@ -1,0 +1,45 @@
+{
+ "_comment": "Site-side SEO overrides for namastebooks.com, keyed by product handle (Sahil, Dec 7, 2026, BOOKS:seo-plan). Optional keys: title_tag (full <title>), meta_description, description_html (replaces 'About this book'), h1 (on-page heading). Shopify is not touched. An override only applies while the handle is in the daily build.",
+ "abuela-ayahuasca-medicina-vegetal-y-el-cerebro-psicodelico-by-christian-funder": {
+  "description_html": "<p>Abuela Ayahuasca es la exploración en español de Christian Funder sobre la ayahuasca a través de las tradiciones chamánicas amazónicas, la investigación contemporánea y la experiencia personal. Considera la consciencia alterada junto con los contextos culturales y espirituales de esta preparación vegetal.</p><p>Funder incluye entrevistas y reflexiones sobre las tradiciones shipibo y los ícaros. El libro presenta investigación y testimonios, no una garantía de tratamiento ni una invitación a automedicarse; las sustancias psicodélicas pueden conllevar riesgos graves para la salud y legales.</p>",
+  "meta_description": "Abuela Ayahuasca, de Christian Funder: la ayahuasca vista desde las tradiciones chamánicas amazónicas, la investigación actual y el testimonio personal."
+ },
+ "alquimia-de-las-nueve-dimensiones-como-despertar-el-espectro-completo-de-tu-consciencia-by-barbara-hand-clow": {
+  "meta_description": "Alquimia de las nueve dimensiones, de Barbara Hand Clow: cómo influye cada dimensión en la Tierra, con meditaciones para abrirse a cada una de ellas."
+ },
+ "angeles-y-numeros-mensajes-y-significado-angelico-de-los-numeros-desde-el-0-al-999-by-kyle-gray": {
+  "meta_description": "Ángeles y números, de Kyle Gray: significados angélicos para los números del 0 al 999 y para las secuencias repetidas que aparecen en relojes y en lo cotidiano."
+ },
+ "como-ser-un-adulto-en-las-relaciones-how-to-be-an-adult-in-relationships-by-david-richo": {
+  "meta_description": "Cómo ser un adulto en las relaciones, de David Richo: sus cinco A (atención, aceptación, aprecio, afecto y autorización) y ejercicios para observar patrones."
+ },
+ "el-poder-by-rhonda-byrne": {
+  "description_html": "<p>El Poder es la edición en español de The Power, de Rhonda Byrne. Presenta su visión de una fuerza interior que invita a repensar los deseos, los sentimientos y las posibilidades de cada persona.</p><p>Es una obra de espiritualidad motivacional en la línea de El Secreto. Las afirmaciones sobre crear salud, riqueza o relaciones ideales expresan las creencias de la autora y no deben entenderse como mecanismos comprobados ni como resultados garantizados.</p>",
+  "meta_description": "El Poder, la edición en español de The Power de Rhonda Byrne, presenta su visión de una fuerza interior para repensar deseos, sentimientos y posibilidades."
+ },
+ "el-tarot-sin-preguntas-theresa-reed": {
+  "description_html": "<p>El Tarot Sin Preguntas: Dominar el arte de la lectura intuitiva es la edición en español del libro de Theresa Reed sobre la lectura intuitiva del tarot.</p><p>Está publicado en rústica por Editorial Sirio, tiene unas 368 páginas e incluye un prólogo de Rachel Pollack.</p>",
+  "meta_description": "El Tarot Sin Preguntas, edición en español del libro de Theresa Reed sobre la lectura intuitiva del tarot, de Editorial Sirio, con prólogo de Rachel Pollack."
+ },
+ "las-frecuencias-de-los-chakras-el-tantra-del-sonido-by-jonathan-goldman-and-andi-goldman": {
+  "description_html": "<p>Las frecuencias de los chakras es la guía en español de Jonathan y Andi Goldman sobre el sonido en una práctica espiritual basada en los chakras. Explora la respiración, la entonación vocal, los sonidos vocálicos sagrados y los mantras bija, para practicar solo o en pareja.</p><p>Los autores relacionan estos ejercicios con la comunicación, el equilibrio interior y su comprensión de la energía sutil. Las afirmaciones de sanación del libro no son tratamientos médicos establecidos ni motivo para retrasar la atención profesional.</p>",
+  "meta_description": "Las frecuencias de los chakras, de Jonathan y Andi Goldman: guía en español sobre respiración, entonación vocal, sonidos vocálicos sagrados y mantras bija."
+ },
+ "magia-elemental-practicas-tradicionales-para-trabajar-con-la-energias-del-mundo-natural-by-nigel-pennick": {
+  "meta_description": "Magia elemental, de Nigel Pennick: introducción a la magia natural inspirada en el folclore rural europeo, con minerales, plantas, animales y ciclos estacionales."
+ },
+ "potencia-tu-lado-luminoso-spanish-language-edition-of-the-light-work-journal-una-guia-para-descubrir-tus-fortalezas-y-cumplir-tus-propositos-by-keila-shaheen": {
+  "meta_description": "Potencia tu lado luminoso, de Keila Shaheen: diario guiado en español que invita a reconocer fortalezas y deseos, y a observar el ego, los hábitos y las expectativas."
+ },
+ "usted-puede-sanar-su-vida-by-louise-hay": {
+  "description_html": "<p>Usted puede sanar su vida es la edición en español de You Can Heal Your Life, de Louise Hay. Presenta sus ideas sobre la relación entre la imagen de uno mismo, los pensamientos habituales y la posibilidad de un cambio personal.</p><p>Escrito en español, el libro invita a reflexionar sobre la autoestima y a un diálogo interior más compasivo. La filosofía mente-cuerpo de Hay se presenta como autoayuda, no como tratamiento médico; una enfermedad no es motivo para culparse ni para retrasar la atención profesional.</p>",
+  "meta_description": "Usted puede sanar su vida, la edición en español de You Can Heal Your Life de Louise Hay, sobre la autoestima, los pensamientos habituales y el cambio personal."
+ },
+ "ammas-sabari-poems-by-sandhya": {
+  "h1": "Amma's Sari Poems",
+  "title_tag": "Amma's Sari Poems by Sandhya | Namaste Books"
+ },
+ "metaphysics-by-aristotle": {
+  "meta_description": "Aristotle’s Metaphysics in Hugh Lawson-Tancred’s Penguin Classics translation, an inquiry into being, substance, matter and form, and change."
+ }
+}
