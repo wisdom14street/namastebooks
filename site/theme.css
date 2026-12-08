@@ -40,3 +40,7 @@ ul.dir{list-style:none;padding:0}ul.dir li{padding:.6rem 0;border-bottom:1px sol
 .noph.cover .t2{text-transform:none;letter-spacing:.02em;font-size:11.5px;border-top:1px solid #fff6;padding-top:6px;margin-top:2px}
 .noph.cover em{bottom:10px;opacity:.6}
 .gallery .main.isnoimg{aspect-ratio:2/3;max-width:420px;margin:0 auto;background:#f1ebe0}
+/* product page: the chip above the title is the book's shelf (category), labelled so it never reads as an author */
+.pdp .info a.shelftag{text-decoration:none;color:var(--muted);cursor:pointer}
+.pdp .info a.shelftag:hover{text-decoration:underline}
+.pdp .info a.shelftag .shelflab{font-style:normal;font-weight:600}
