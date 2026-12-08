@@ -10,7 +10,7 @@
     if(f.aisle&&!f.aisle.includes(x.c))return false;if(f.base&&!f.base.includes(x.k))return false;if(f.fam&&!f.fam.includes(x.f))return false;
     if(f.brand&&!f.brand.includes(x.b))return false;if(f.style&&!f.style.includes(x.s))return false;
     if(f.maxp!=null&&x.p>=f.maxp)return false;if(f.minp!=null&&x.p<f.minp)return false;if(f.multi&&!x.m)return false;if(f.gift&&!x.g)return false;
-    if(f.q&&!new RegExp(f.q,'i').test(x.t))return false;return true}
+    if(f.q&&!new RegExp(f.q,'i').test(x.t))return false;if(f.list&&!(x.l||[]).includes(f.list))return false;return true}
   const W=u=>[200,300,400,600].map(w=>u.replace(/width=\d+/,'width='+w)+' '+w+'w').join(', ');
   const noph=(x,m)=>`<div class="noph ${m.phClass||''}" role="img" aria-label="${esc(x.t)}: ${esc((m.phLabel||'').toLowerCase())}"><span class="t1">${esc(x.t)}</span>${x.a?`<span class="t2">${esc(x.a)}</span>`:''}<em>${esc(m.phLabel||'')}</em></div>`;
   const card0=(x,m)=>{const col=m.aisles[x.c].color,tag=x.a||'';

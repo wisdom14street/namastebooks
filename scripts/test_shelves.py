@@ -415,6 +415,97 @@ if sitecopy.category(_verified('Found World Oracle', 4, '9781454964247', 'Oracle
 if sitecopy.category(_verified('Blank Notebook', 77, '9780000000002', '', ['nb-shelf:journals'])) is not None:
     fail('a blank notebook stays off even with a shelf tag')
 
+# ---- reading-list landing pages (site/landing_pages.py): rules, the 12-book minimum, and distinct intros ----
+import datetime
+import landing_pages as LP
+
+LP_BY_KEY = {P['key']: P for P in LP.page_defs(datetime.date(2026, 12, 7))}
+def lp_has(key, rx):
+    P = LP_BY_KEY[key]
+    return any(re.search(rx, p['title'], re.I) for p, s in kept if LP.matches(P, p['title'], p.get('tags'), s))
+
+def lp_count(key):
+    P = LP_BY_KEY[key]
+    return sum(1 for p, s in kept if LP.matches(P, p['title'], p.get('tags'), s))
+
+LP_EXPECT = {   # (list, title pattern that must be on it)
+    'crystal-guides': r'Crystals for Beginners: The Guide to Get Started',
+    'zodiac': r'Little Book of Self-Care for Aries',
+    'zodiac2': r'^Aries Witch',
+    'witch-start': r"The Beginner.s Guide to Wicca",
+    'vedic': r'Essentials of Vedic Astrology',
+    'diaspora': r'^21 Divisions',
+    'pocket': r'Pocket Pema Chodron',
+    'calendars': r'Llewellyn.s 2027 Witches',
+    'manifest': r'Law of Attraction: The Basics of the Teachings of Abraham',
+    'afterlife': r'Tibetan Book of Living and Dying',
+    'gift': r'No Mud, No Lotus: Hardcover Gift Edition',
+}
+for key, rx in LP_EXPECT.items():
+    k = 'zodiac' if key == 'zodiac2' else key
+    if not any(re.search(rx, p['title'], re.I) for p, _ in kept):
+        print(f'  (not in stock) reading list {k}: {rx!r}')
+    elif not lp_has(k, rx):
+        fail(f'reading list {k} is missing a book matching {rx!r}')
+LP_FORBID = {
+    'diaspora': r'Wiccan Self-care Spells',
+    'vedic': r'Vedic Palmistry',
+    'witch-start': r'Ayurvedic Herbs',
+    'afterlife': r'Other Side of Nothing',
+    'pocket': r'Pocket Kama Sutra',
+    'gift': r'Gifts of Elderhood|Intuitive Gifts|Gift of Flowers',
+    'vedic2': r'Vedic Secrets to Happiness',
+    'witch-start2': r'^Living Wicca',
+    'manifest2': r'^Motivation Manifesto',
+    'manifest3': r'^Everyday Tarot',
+    'manifest4': r'^Plant Magic for the Beginner Witch',
+    'manifest5': r'^Empower Your Inner Psychic',
+    'manifest6': r'Raise Your Vibration \(New Edition\)',
+    'gift2': r'^Illustrated Herbiary',
+    'gift3': r'^Tarot voor beginners',
+}
+for key, rx in LP_FORBID.items():
+    key = re.sub(r'\d+$', '', key)
+    if lp_has(key, rx):
+        fail(f'reading list {key} wrongly includes a book matching {rx!r}')
+
+paths = [P['path'] for P in LP.page_defs()]
+if len(paths) != len(set(paths)):
+    fail('two reading lists share a path')
+for path in paths:
+    if not path.startswith('/reading-list/') or not path.endswith('/'):
+        fail(f'reading list path is not under /reading-list/: {path}')
+old_paths = {'/reading-list/learning-tarot/', '/reading-list/meditation-to-start/', '/reading-list/bhagavad-gita/', '/reading-list/spellbooks-and-grimoires/',
+             '/reading-list/moon-books/', '/reading-list/tao-and-zen/', '/reading-list/chakra-books/'}
+if old_paths & set(paths):
+    fail(f'a new reading list reuses an existing path: {sorted(old_paths & set(paths))}')
+
+intros = {}
+for P in LP.page_defs(datetime.date(2026, 12, 7)):
+    text = ' '.join(P['intro'] + P.get('about', []))
+    words = len(re.sub('<[^>]+>', '', text).split())
+    if not 120 <= words <= 250:
+        fail(f'reading list {P["key"]} copy is {words} words; each new list needs a substantive intro of 120 to 250 words')
+    if not P.get('about'):
+        fail(f'reading list {P["key"]} has no about block under the grid')
+    intros[P['key']] = set(re.findall(r"[a-z']+", text.lower()))
+    n = lp_count(P['key'])
+    print(f'  reading list {P["path"]}: {n} books')
+    if n < LP.MIN_BOOKS:
+        print(f'    (under {LP.MIN_BOOKS} books, so the page is not published)')
+keys = list(intros)
+for i, a in enumerate(keys):
+    for b in keys[i + 1:]:
+        j = len(intros[a] & intros[b]) / max(1, len(intros[a] | intros[b]))
+        if j > 0.45:
+            fail(f'reading list intros for {a} and {b} are too alike (word overlap {j:.2f})')
+
+if LP.target_year(datetime.date(2026, 12, 7)) != 2027 or LP.target_year(datetime.date(2027, 3, 1)) != 2027 or LP.target_year(datetime.date(2027, 8, 1)) != 2028:
+    fail('calendar list year does not follow the coming year from August')
+cal = [P for P in LP.page_defs(datetime.date(2027, 3, 1)) if P['key'] == 'calendars'][0]
+if '2027' not in cal['h1']:
+    fail('calendar list heading does not name its year')
+
 if FAILS:
     print(f'\n{len(FAILS)} FAILURES')
     for f in FAILS[:80]:

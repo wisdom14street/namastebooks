@@ -22,3 +22,11 @@ Spiritual, metaphysical and philosophy bookstore for Namaste Bookshop (Wealth Ed
 - Product JSON-LD: seller "Namaste Books", the published 14-day return policy, and US shipping details. Product pages use `og:type` product.
 - Non-book listings (7 reading sessions and the Jade Display Card) are left out of the book site. Their URLs are redirect pages listed in `site/excluded_nonbooks.json`.
 - `scripts/test_seo_plan.py` runs after the build in `deploy.yml`.
+
+## Reading-list landing pages
+- `site/landing_pages.py` defines extra reading lists that cut across the shelves (for example zodiac-sign books, Vedic astrology, pocket editions, yearly calendars). Each has a hand-written intro and a rule over the title, tags and shelf. A list is published only while at least 12 in-stock cards match.
+- The build tags each card with the lists it belongs to (`l` in `dist/data/catalog.json`), and the page filter in `src/assets/site.js` reads that tag, so the count, "show more" and filters agree.
+- The yearly calendar list follows next year's editions from August. Its URL stays the same.
+- Each new list has a one-sentence intro above the books and an "about this list" block under the grid. Together they are 120 to 250 words of original copy, and `scripts/test_shelves.py` fails if a list falls outside that range.
+- Links: the home page "Reading lists" row, a "Reading lists" block on `/shelves/`, and a "Keep browsing" block under each new list. Every new list is in `sitemap.xml`.
+- `scripts/test_shelves.py` checks the rules (books that must be on or off each list), the path format, intro length and similarity, and the calendar year.
