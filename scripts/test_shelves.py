@@ -454,8 +454,12 @@ LP_FORBID = {
     'afterlife': r'Other Side of Nothing',
     'pocket': r'Pocket Kama Sutra',
     'gift': r'Gifts of Elderhood|Intuitive Gifts|Gift of Flowers',
+    'vedic2': r'Vedic Secrets to Happiness',
+    'witch-start2': r'^Living Wicca',
+    'manifest2': r'^Motivation Manifesto',
 }
 for key, rx in LP_FORBID.items():
+    key = re.sub(r'\d+$', '', key)
     if lp_has(key, rx):
         fail(f'reading list {key} wrongly includes a book matching {rx!r}')
 
@@ -472,9 +476,12 @@ if old_paths & set(paths):
 
 intros = {}
 for P in LP.page_defs(datetime.date(2026, 12, 7)):
-    text = ' '.join(P['intro'])
-    if len(re.sub('<[^>]+>', '', text).split()) < 40:
-        fail(f'reading list {P["key"]} has no real intro')
+    text = ' '.join(P['intro'] + P.get('about', []))
+    words = len(re.sub('<[^>]+>', '', text).split())
+    if not 120 <= words <= 250:
+        fail(f'reading list {P["key"]} copy is {words} words; each new list needs a substantive intro of 120 to 250 words')
+    if not P.get('about'):
+        fail(f'reading list {P["key"]} has no about block under the grid')
     intros[P['key']] = set(re.findall(r"[a-z']+", text.lower()))
     n = lp_count(P['key'])
     print(f'  reading list {P["path"]}: {n} books')

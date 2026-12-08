@@ -27,7 +27,7 @@ _VEDIC = _rx(r'vedic|jyotish|nakshatra|hindu astrology')
 _DIASPORA = _rx(r'\bvoodoo\b|\bvodou\b|\bhoodoo\b|\borishas?\b|\bsanter[ií]a\b|\byoruba\b|\bif[aá]\b|\blwa\b|\bconjure\b|container conjure|conjuring the|rootwork|21 divisions|afro-cuban|candombl|diloggún|caribbean')
 _POCKET = _rx(r'\bpocket\b|mini book|\(rp minis\)|tiny book|little pocket')
 _CAL_WORD = _rx(r'calendar|calendario|planner|almanac|datebook|diary|ephemeris')
-_MANIFEST_CORE = _rx(r'manifest(?!ations\b)|law of attraction|law of assumption')
+_MANIFEST_CORE = _rx(r'manifest(?!ations\b)(?!o\b)|law of attraction|law of assumption')   # not 'manifesto', not the plural 'manifestations'
 _MANIFEST_SIDE = _rx(r'abundance|\bmoney\b|prosperity|wealth|\battract')
 _AFTER = _rx(r'\bdying\b|\bdeath\b|\bgrief|bereave|near[\s\u2011-]death|after[\s\u2011-]death|afterlife|\bbardo\b|reincarnat|beyond the veil|life beyond|messages from (?:spirit|beyond|heaven)|from heaven|the other side|\bphowa\b|mourning|sorrow')
 
@@ -53,13 +53,13 @@ def _signs(t, tags, shelf, full):
 
 def _witch_start(t, tags, shelf, full):
     if shelf not in ('witchcraft', 'herbs', 'divination'): return False
-    if re.search(r'ayurved|herbal medicine|infusions|calendar', t, I): return False
+    if re.search(r'ayurved|herbal medicine|infusions|calendar|further guide', t, I): return False   # 'further guide' = a sequel, not a first book
     starter = bool(_WITCH_START.search(t)) or bool(re.search(r"essential book of wicca|witches. bible|illuminated guide to wicca", t, I))
     return bool(_CRAFT.search(t)) and starter
 
 
 def _vedic(t, tags, shelf, full):
-    return bool(_VEDIC.search(t)) and not re.search(r'\breadings?\b|\bayurved|cooking|counsel|palmistry', t, I)
+    return bool(_VEDIC.search(t)) and not re.search(r'\breadings?\b|\bayurved|cooking|counsel|palmistry|secrets to happiness', t, I)
 
 
 def _diaspora(t, tags, shelf, full):
@@ -99,68 +99,100 @@ def _gift(t, tags, shelf, full):
     return bool(re.search(r'gift edition|deluxe|gilded|slipcase|silkbound|silk hardbound', full, I))
 
 
-# Each intro is written for this site. {n} is the live book count, {lo}/{hi} the lowest and highest price.
+# Each page has a short `intro` above the books and a longer `about` block under the grid, both written for this site.
+# Together they run about 120 to 250 words. Placeholders: {n} live book count, {lo}/{hi} lowest and highest price,
+# {year} the calendar page's year.
 PAGES = [
     {'key': 'crystal-guides', 'slug': 'crystal-books-to-start-with', 'h1': 'Crystal books to start with', 'rule': _crystals,
-     'title': 'Crystal Books for Beginners and Everyday Use', 'shelves': ['crystals', 'energy', 'witchcraft'],
+     'title': 'Crystal Books for Beginners and Everyday Use',
      'sub': 'Practical guides to choosing, cleansing and using stones.',
      'desc': 'Crystal guides and handbooks for people starting a collection: how to choose stones, what they are said to do, and simple rituals.',
-     'intro': ['Most crystal books fall into two kinds: encyclopedias you look things up in, and short guides that tell you what to do with a stone once it is in your hand. This list is the second kind plus the handiest references: beginner guides, A-to-Z directories, grid layouts and everyday ritual books.',
-               'They are written from the point of view of the tradition, so a book will tell you what stones are believed to do rather than prove it. If you want a single volume to keep beside a collection, look at the handbooks first; if you are still deciding whether crystals are for you, a pocket-size title costs the least.']},
+     'intro': ['Handbooks and beginner guides to crystals and gemstones: how to choose stones, care for them, and use them in simple rituals and grids.'],
+     'about_h': 'How to choose a first crystal book',
+     'about': ['Crystal books tend to split into reference books, which list stone after stone with its properties, and how-to books, which tell you what to do with a stone once it is in your hand. This list leans toward the second kind and adds the handiest references, such as <em>Gemstones A to Z</em> and <em>Complete Crystal Handbook</em>.',
+               'If you are just starting, look for a title with &ldquo;beginner&rdquo; or &ldquo;how to&rdquo; in its name. Books like <em>Crystals for Beginners</em> (there are two, by Karen Frazier and by Corrine Kenner) and Richard Webster&rsquo;s <em>How to Use a Crystal</em> explain cleansing, charging and simple ways to work with stones. Once you own a few, a themed book can take you further: <em>An Introduction to Crystal Grids</em> for layouts, <em>Everyday Crystal Rituals</em>, or the <em>Crystal Prescriptions</em> volumes by Judy Hall, which are arranged by complaint.',
+               'Small editions are here too, such as the <em>Pocket Book of Stones</em> by Robert Simmons, which is easy to carry to a shop or a gem show. Keep in mind that these books write from inside the tradition, so they describe what stones are believed to do. The full <a href="/shop/crystal-books/">crystals shelf</a> also has books on single stones, such as moldavite and shungite, and on crystal magic.']},
     {'key': 'zodiac', 'slug': 'books-by-zodiac-sign', 'h1': 'Books by zodiac sign', 'rule': _signs,
-     'title': 'Zodiac Books: One Book for Each Sign and Sun-Sign Guides', 'shelves': ['astrology', 'witchcraft'],
+     'title': 'Zodiac Books: One Book for Each Sign and Sun-Sign Guides',
      'sub': 'Sign-by-sign series and general guides to the twelve signs.',
      'desc': 'Books for each zodiac sign: self-care guides, sun-sign witchcraft, and general references on the signs.',
-     'intro': ['If you know your sign and want a book that is about it, start here. Some series publish one small volume per sign, such as the Little Book of Self-Care series and the Witch\u2019s Sun Sign Series, so you can find yours or give someone theirs. Others, such as sun-sign guides and zodiac references, cover all twelve at once.',
-               'A sign-by-sign book is a light read and an easy gift. For a deeper look at your own birth chart, the full <a href="/shop/astrology-books/">astrology shelf</a> has guides to the houses, planets and transits.']},
+     'intro': ['Books about the zodiac signs: series with one small volume per sign, and guides that cover all twelve signs together.'],
+     'about_h': 'Finding a book for your sign',
+     'about': ['Two series here give each sign a book of its own. The <em>Little Book of Self-Care</em> series by Constance Stellas has a volume for every sign, built around small habits and reflections. <em>The Witch&rsquo;s Sun Sign Series</em> by Ivo Dominguez Jr. and co-authors looks at signs through a magical lens, with most of the twelve in stock. Either makes an easy present for someone whose birthday you know, because you can pick the matching volume.',
+               'Other books cover the whole wheel. <em>Sun Sign Secrets</em>, <em>Sun Signs</em> by Sasha Fenton and Jonathan Dee, and Judy Hall&rsquo;s <em>Astrology Bible</em> go through the twelve signs one by one, while <em>Zodiac by Degrees</em> looks at the signs degree by degree. There are lighter takes too: <em>Poetry of the Zodiac</em>, <em>Flirting with the Zodiac</em>, a history of sun-sign astrology, and two <em>Crystal Zodiac</em> books that pair stones with signs.',
+               'A sun sign is only one part of a birth chart. If you want to read your chart as a whole, with its houses, planets and aspects, the <a href="/shop/astrology-books/">astrology shelf</a> has the fuller guides, and the <a href="/reading-list/vedic-astrology-and-jyotish/">Vedic astrology list</a> covers the Indian system.']},
     {'key': 'witch-start', 'slug': 'witchcraft-for-beginners', 'h1': 'Witchcraft and Wicca for beginners', 'rule': _witch_start,
-     'title': 'Witchcraft and Wicca for Beginners: Books to Start With', 'shelves': ['witchcraft', 'herbs', 'divination'],
+     'title': 'Witchcraft and Wicca for Beginners: Books to Start With',
      'sub': 'First books for a new practice: spells, herbs, candles and Wicca.',
      'desc': 'Beginner-friendly books on witchcraft, Wicca and practical magic, including candle magic, herb magic and moon spells.',
-     'intro': ['These are the books written for someone starting out: plain explanations, small spells and a gentle order to do things in. Some focus on a single tool, such as candles, herbs, jars or the moon, which is an easy way in because you only need to learn one thing at a time.',
-               'Wicca is a specific religion with its own tradition, and witchcraft is a wider craft that people practice with or without a religion. Some of these books teach one and some the other, so check the subtitle before you buy. Once you know what you want to practice, the main <a href="/shop/witchcraft-wicca-pagan-books/">witchcraft shelf</a> goes much further.']},
+     'intro': ['Books for someone new to witchcraft or Wicca: plain introductions, and first books on a single tool such as candles, herbs, spell jars or the moon.'],
+     'about_h': 'Where to begin with witchcraft or Wicca',
+     'about': ['A good first book explains the basics before it gives you spells: what a circle is, how intent works, and how to keep a simple record of what you do. <em>Practical Magic for Beginners</em> by Maggie Haseman and <em>The Beginner&rsquo;s Guide to Wicca</em> by Kirsten Riddle are written for that stage, and <em>An Illuminated Guide to Wicca</em> teaches the same ground with illustrations.',
+               'Another easy way in is one tool at a time. There are two <em>Candle Magic for Beginners</em> books here, plus <em>Moon Spells for Beginners</em>, <em>Plant Magic for the Beginner Witch</em>, <em>Your First Spell Jar (and 59 More)</em> and <em>Amulets &amp; Talismans for Beginners</em>. Each stays with one kind of practice, so you can try it without taking on everything at once.',
+               'Wicca is a religion with its own traditions and initiatory lines. Witchcraft is a broader word that many people use for magical practice with or without a religion. Titles here lean one way or the other, so read the subtitle before you choose. Once you know which direction interests you, the <a href="/shop/witchcraft-wicca-pagan-books/">witchcraft shelf</a> and the <a href="/reading-list/spellbooks-and-grimoires/">spellbooks and grimoires list</a> go further.']},
     {'key': 'vedic', 'slug': 'vedic-astrology-and-jyotish', 'h1': 'Vedic astrology and Jyotish', 'rule': _vedic,
-     'title': 'Vedic Astrology and Jyotish Books', 'shelves': ['astrology', 'hindu-yoga'],
+     'title': 'Vedic Astrology and Jyotish Books',
      'sub': 'Sidereal charts, nakshatras and the astrology of India.',
      'desc': 'Books on Vedic astrology (Jyotish): fundamentals, nakshatras, divisional charts, and how it compares with Western astrology.',
-     'intro': ['Jyotish, the astrology of India, reads the sky against the fixed stars instead of the seasons, so a chart often looks quite different from a Western one. Its own tools include the 27 nakshatras, or lunar mansions, the divisional charts and the planetary periods.',
-               'Beginners will find introductions that explain the system from scratch. People who already read charts can go to the books on the nakshatras and divisional charts, or to the one that sets Vedic and Western methods side by side.']},
+     'intro': ['Books on Jyotish, the astrology of India, from first introductions to studies of the nakshatras and the divisional charts.'],
+     'about_h': 'Vedic and Western astrology, and where to start',
+     'about': ['Jyotish measures the zodiac against the fixed stars, while most Western astrology measures it from the spring equinox. The two zodiacs have drifted apart over the centuries, so the same birth can fall in different signs in each system. Vedic astrology also has tools of its own: the 27 nakshatras, or lunar mansions; the divisional charts, which split the chart for particular areas of life; and the dashas, planetary periods used for timing.',
+               'For a first book, <em>Vedic Astrology for Beginners</em> by Pamela McDonough, <em>Beneath a Vedic Sky</em> by William Levacy and David Frawley&rsquo;s <em>Astrology of the Seers</em> explain the system from the ground up. Readers who know the basics can move to Komilla Sutton&rsquo;s <em>Essentials of Vedic Astrology</em> or Bepin Behari&rsquo;s handbooks on planets in the signs and houses.',
+               'Two books here are devoted to the nakshatras, by Sutton and by Dennis Harness, and Sutton&rsquo;s <em>Shodasha Varga</em> covers the sixteen divisional charts. Ashish Gujral&rsquo;s <em>Vedic and Western Astrology: An Integrated Framework</em> sets the two systems side by side, which helps if you already read Western charts. The wider <a href="/shop/astrology-books/">astrology shelf</a> holds both traditions.']},
     {'key': 'diaspora', 'slug': 'vodou-hoodoo-and-afro-caribbean-traditions', 'h1': 'Vodou, hoodoo and Afro-Caribbean traditions', 'rule': _diaspora,
-     'title': 'Vodou, Hoodoo, Santer\u00eda and Yoruba Tradition Books', 'shelves': ['religions', 'witchcraft', 'divination'],
+     'title': 'Vodou, Hoodoo, Santer\u00eda and Yoruba Tradition Books',
      'sub': 'Religions and folk magic from West Africa, the Caribbean and the American South.',
-     'desc': 'Books on Haitian Vodou, hoodoo and conjure, Santer\u00eda, Yoruba religion and Ifá, including a few in Spanish.',
-     'intro': ['These traditions are related but not the same. Vodou, Santer\u00eda and Ifá are religions with their own spirits, initiations and elders. Hoodoo, or conjure, is an American folk-magic practice built on rootwork, with African, Native and European sources. Books here cover each, from first introductions to practical handbooks.',
-               'Read them as you would any book on a living religion: as a window, not a manual to initiation. The handbooks and histories give the background, and a few titles are written in Spanish by practitioners of Santer\u00eda and Ifá.']},
+     'desc': 'Books on Haitian Vodou, hoodoo and conjure, Santer\u00eda, Yoruba religion and If\u00e1, including a few in Spanish.',
+     'intro': ['Books on Haitian Vodou, hoodoo and conjure, Santer\u00eda, and the Yoruba and If\u00e1 traditions, from introductions to practitioner handbooks.'],
+     'about_h': 'Related traditions, each with its own practice',
+     'about': ['These traditions share West and Central African roots and centuries of contact across the Atlantic, but they are not one thing. Haitian Vodou centers on the lwa. Cuban Santer\u00eda, or Lucum\u00ed, and If\u00e1 center on the orishas and their diviners. Dominican 21 Divisions has its own mysteries. Hoodoo, also called conjure or rootwork, is an African American folk-magic practice of the southern United States, often worked with roots, herbs, oils and household items rather than as a religion.',
+               'For Vodou, Kenaz Filan&rsquo;s <em>Haitian Vodou Handbook</em> and Mambo Chita Tann&rsquo;s <em>Haitian Vodou</em> are good starting points. For the orishas, there is the <em>Handbook of Yoruba Religious Concepts</em> by Baba Ifa Karade and a set of books on single orishas by Awo Fa&rsquo;lokun Fatunmbi, while Ocha&rsquo;ni Lele writes on Afro-Cuban divination with the dilogg\u00fan and obi. Hoodoo readers can start with Donyae Coles&rsquo;s small <em>Hoodoo: A Little Introduction</em> or Miss Aida&rsquo;s handbooks.',
+               'A few titles are in Spanish, including <em>Santer\u00eda cubana</em> by Ra\u00fal Ca\u00f1izares. Many of the religious books are written by initiates, and they describe traditions that are learned in person from elders, so read them as background rather than as a course of initiation.']},
     {'key': 'pocket', 'slug': 'pocket-sized-books', 'h1': 'Pocket-sized books', 'rule': _pocket,
-     'title': 'Pocket-Sized Spiritual Books and Mini Editions', 'shelves': ['buddhism', 'meditation', 'spirit'],
+     'title': 'Pocket-Sized Spiritual Books and Mini Editions',
      'sub': 'Small books to carry, give or keep by the bed.',
      'desc': 'Pocket editions and mini books on mindfulness, Buddhism, tarot and more, small enough for a coat pocket and priced for gifts.',
-     'intro': ['Small books suit reading a page at a time: on a train, before sleep, between meetings. The list takes in the Shambhala Pocket Classics, a few gilded pocket editions of classics, and other little editions marked pocket or mini.',
-               'They also make easy presents. Prices run from {lo} to {hi}, so a few can go into one parcel.']},
+     'intro': ['Small-format books marked pocket, mini or tiny on the cover, from the Shambhala Pocket Classics to little crystal and tarot guides.'],
+     'about_h': 'What is on the pocket list',
+     'about': ['The heart of this list is the Shambhala Pocket Classics, a series of small editions of spiritual texts and teachings. It includes the <em>Dhammapada</em>, <em>Pocket Thich Nhat Hanh</em>, <em>Pocket Pema Chodron</em>, <em>The Pocket Dalai Lama</em>, <em>Pocket Rumi</em>, <em>Art of War</em> and <em>Art of Peace</em> by Morihei Ueshiba. Each is short enough to read a few pages at a time.',
+               'Around them are other small editions: gilded pocket editions of classics such as <em>Art of War</em> and the <em>Egyptian Book of the Dead</em>, pocket guides to the chakras, the tarot and manifestation, and Philip Permutt&rsquo;s little pocket books on crystals. Every book on this list says pocket, mini or tiny in its title, so the whole page is small editions.',
+               'Prices run from {lo} to {hi}, which makes these easy add-ons to an order or small presents. If you are looking for a gift that looks more special on the outside, the <a href="/reading-list/gift-editions-and-boxed-sets/">gift editions and boxed sets list</a> has slipcased and deluxe editions.']},
     {'key': 'calendars', 'slug': 'wall-calendars-planners-and-almanacs', 'h1': None, 'rule': None,
-     'title': None, 'shelves': ['journals', 'astrology', 'witchcraft'],
+     'title': None,
      'sub': 'Wall calendars, datebooks and almanacs for the coming year.',
      'desc': None,
-     'intro': ['Yearly calendars and almanacs go out of date, so this page always follows the coming year. It gathers wall calendars from Amber Lotus, Llewellyn\u2019s almanacs and datebooks, and the We\u2019Moon moon-phase calendar and datebook, among others.',
-               'The wall calendars are artwork you hang up; the almanacs and datebooks are for planting, planning and moon-phase notes. The stock changes through the season, and popular editions can sell out.']},
+     'intro': ['{year} wall calendars, datebooks, planners and almanacs, from art calendars to moon-phase and astrological editions.'],
+     'about_h': 'Choosing a {year} calendar',
+     'about': ['There are three kinds of item here. Wall calendars hang up and are mostly about the artwork: Amber Lotus publishes many of them, with themes from mushrooms and horses to Frida Kahlo, trees of life and Thich Nhat Hanh. Datebooks and planners are for writing: the <em>We&rsquo;Moon Datebook</em>, Llewellyn&rsquo;s <em>Witches&rsquo; Datebook</em> and the <em>Astrology Diary</em> by Ana Leo give each day or week a space for notes. Almanacs, such as Llewellyn&rsquo;s <em>Witches&rsquo; Spell-A-Day Almanac</em>, mix a calendar with daily spells, lore and advice.',
+               'Moon-phase calendars are popular with gardeners and anyone who follows lunar cycles. <em>We&rsquo;Moon on the Wall</em> and the <em>Lunar Calendar</em> mark the phases, and Llewellyn&rsquo;s <em>Astrological Calendar</em> and <em>Astrological Pocket Planner</em> add planetary positions.',
+               'This list always shows the coming year&rsquo;s editions, so from late summer it moves on to the next year. Stock changes through the season, and popular designs can sell out. The <a href="/shop/guided-journals-almanacs/">journals, almanacs and calendars shelf</a> also has undated journals and workbooks.']},
     {'key': 'manifest', 'slug': 'manifestation-and-the-law-of-attraction', 'h1': 'Manifestation and the law of attraction', 'rule': _manifest,
-     'title': 'Manifestation, Abundance and Law of Attraction Books', 'shelves': ['self-help', 'spirit', 'witchcraft'],
+     'title': 'Manifestation, Abundance and Law of Attraction Books',
      'sub': 'Books on setting an intention, shaping a habit and attracting what you want.',
      'desc': 'Manifestation, abundance and law of attraction books: practical guides, spiritual teachings, money magic and journals.',
-     'intro': ['The same idea shows up in very different books: that attention and intention shape what happens next. Some titles treat it as practical psychology, with steps, scripts and journal prompts. Some come from spiritual teachers and channeled material, and some from witchcraft, where it becomes spells and moon work.',
-               'Pick the voice that suits you. If you like a workbook, look for the journals. If you prefer a long read, the Abraham-Hicks titles and the New Thought classics have been in print for years. Money-focused books are in here too.']},
+     'intro': ['Books on manifestation, the law of attraction and abundance, from step-by-step workbooks to spiritual teachings and money magic.'],
+     'about_h': 'The different voices on manifestation',
+     'about': ['The books on this list share an idea, that what you focus on and intend shapes what comes next, but they come from very different places. Some are practical self-help, with steps and exercises, such as Roxie Nafousi&rsquo;s <em>Manifest: 7 Steps to Living Your Best Life</em>. Some come from spiritual teachers: Esther and Jerry Hicks wrote several law of attraction books based on the Abraham teachings, and Marianne Williamson&rsquo;s <em>Law of Divine Compensation</em> and Deepak Chopra&rsquo;s <em>Abundance</em> take a spiritual view of work and money.',
+               'Others come through magic and ritual. Jason Miller&rsquo;s <em>Financial Sorcery</em> and <em>Manifesting by the Moon</em> treat manifesting as spell work, and there are journals with prompts for scripting and the 369 method. Neville Goddard&rsquo;s teaching on imagination turns up in <em>From Imagination to Reality</em> and a small book of his quotes.',
+               'For money specifically, look for titles on abundance and prosperity, such as <em>Money Loves Me</em> and <em>Creating Money</em>. If you like to write things down, the journals here give you prompts to work through. None of these books is financial advice; they are about mindset and practice.']},
     {'key': 'afterlife', 'slug': 'death-dying-and-the-afterlife', 'h1': 'Death, dying and the afterlife', 'rule': _afterlife,
-     'title': 'Books on Death, Dying, Grief and the Afterlife', 'shelves': ['buddhism', 'esoteric', 'spirit'],
+     'title': 'Books on Death, Dying, Grief and the Afterlife',
      'sub': 'Near-death accounts, grief books and teachings on what comes after.',
      'desc': 'Books on death and dying, near-death experiences, grief, reincarnation and the afterlife, from Buddhist and spiritual traditions.',
-     'intro': ['People come to these books after a loss, near the end of a life, or out of plain curiosity about what death means. They sit in several traditions: the Tibetan Book of the Dead and its modern commentaries, accounts of near-death experiences, and books on mediumship and after-death communication.',
-               'Some are for those who are grieving, some for those who are dying, and some for anyone thinking about reincarnation. If you are not sure where to begin, a short book from a teacher such as Thich Nhat Hanh is a gentle place to start. These are spiritual books and are not a substitute for medical or bereavement care.']},
+     'intro': ['Books on death, dying, grief, near-death experiences and the afterlife, from the Tibetan Book of the Dead to accounts by mediums and researchers.'],
+     'about_h': 'Books for grief, for dying, and for curiosity',
+     'about': ['People come to these books for different reasons, and the list falls roughly into three groups. For grief, Megan Devine&rsquo;s <em>It&rsquo;s OK That You&rsquo;re Not OK</em> and the workbook <em>Entering the Healing Ground</em> by Francis Weller speak to people living with loss. For the end of life, the <em>Tibetan Book of the Dead</em> appears in several translations, alongside Sogyal Rinpoche&rsquo;s <em>Tibetan Book of Living and Dying</em> and Thich Nhat Hanh&rsquo;s <em>No Death, No Fear</em>.',
+               'A third group looks at what might come after. There are accounts of near-death experiences, including Anita Moorjani&rsquo;s <em>Dying to Be Me</em>, books on after-death communication from mediums, and studies such as <em>Near-Death Experience in Ancient Civilizations</em>. Books on reincarnation, by Thich Nhat Hanh and by older New Thought writers such as W. W. Atkinson, round out the list.',
+               'If you are grieving and not sure where to begin, a short, gentle book is often easier than a long study. These are spiritual books and are not a substitute for medical or bereavement care.']},
     {'key': 'gift', 'slug': 'gift-editions-and-boxed-sets', 'h1': 'Books to give: gift editions and boxed sets', 'rule': _gift,
-     'title': 'Spiritual Book Gifts: Deluxe, Gilded and Boxed Editions', 'shelves': ['sets', 'buddhism', 'self-help'],
+     'title': 'Spiritual Book Gifts: Deluxe, Gilded and Boxed Editions',
      'sub': 'Gift editions, deluxe and slipcased editions, and book-and-deck sets.',
      'desc': 'Gift-ready spiritual books: gift editions, deluxe and gilded editions, slipcased classics and boxed book-and-deck sets.',
-     'intro': ['A book that arrives as a slipcased classic, a gilded pocket edition or a boxed set feels like a present before it is opened. This list pulls together the editions publishers label as gift, deluxe or slipcase, from across the shelves, so you can compare them in one place.',
-               'Boxed sets with a full book and a card deck are here too, and are an easy way to give someone a first tarot or oracle practice.']},
+     'intro': ['Editions made to be given: gift, deluxe, gilded and slipcased editions, and boxed sets that pair a book with a deck of cards.'],
+     'about_h': 'What makes an edition a gift',
+     'about': ['Some books are printed as presents. Publishers mark them as gift, deluxe or slipcase editions, often with a cloth cover, gilded page edges or a slipcase. On this list that includes Thich Nhat Hanh&rsquo;s <em>How to Love</em>, <em>How to Relax</em> and <em>How to Fight</em> in hardcover gift editions, a deluxe <em>Alchemist</em>, the <em>Prophet</em> in a deluxe hardbound edition, and slipcased editions of the <em>Tao Te Ching</em>, the <em>Book of Five Rings</em> and the <em>Egyptian Book of the Dead</em>.',
+               'The other half of the list is boxed sets that pair a full book with a deck of cards, such as the <em>Guided Tarot Box Set</em>, the <em>New Mythic Tarot Deck and Book Set</em> and several oracle sets. They suit someone who wants to start tarot or oracle reading and would like the guidebook and the cards to match. The <em>Four Agreements Toltec Wisdom Collection</em> is a boxed set of three books.',
+               'This list takes editions whose title says gift edition, deluxe, gilded, slipcase or silkbound, plus the book-and-deck sets. A plain hardcover is not enough on its own. For small, inexpensive presents, see the <a href="/reading-list/pocket-sized-books/">pocket-sized books</a>.']},
 ]
 
 
@@ -178,6 +210,7 @@ def page_defs(today=None):
             P['rule'] = calendars_rule(y)
             P['h1'] = f'Calendars and almanacs for {y}'
             P['title'] = f'{y} Calendars, Planners and Almanacs'
+            P['year'] = y
             P['desc'] = f'{y} wall calendars, datebooks, planners and almanacs: lunar, witch, astrology and nature editions.'
         P['path'] = BASE + P['slug'] + '/'
         out.append(P)
@@ -205,13 +238,16 @@ def published(S, today=None):
         n = len(xs)
         if n < MIN_BOOKS: continue
         prices = [x['price'] for x in xs]
-        fmt = {'n': n, 'lo': _money(min(prices)), 'hi': _money(max(prices))}
+        fmt = {'n': n, 'lo': _money(min(prices)), 'hi': _money(max(prices)),
+               'year': P.get('year', target_year(today)), 'next': P.get('year', target_year(today)) + 1}
         intro = ''.join(f'<p class="intro">{p.format(**fmt)}</p>' for p in P['intro'])
         counts = collections.Counter(x['aisle'] for x in xs)
         shelves = [k for k, _ in counts.most_common() if k in S.AISLES][:3]   # the shelves most of these books sit on
         L.append({'path': P['path'], 'key': P['key'], 'title': f"{P['title']} ({n} books) | Namaste Books",
                   'desc': f"{P['desc']} {n} in stock at Namaste Books.", 'h1': P['h1'], 'sub': f'{n} books in stock. {P["sub"]}',
-                  'filter': {'list': P['key']}, 'intro': intro, 'shelves': shelves, 'n': n})
+                  'filter': {'list': P['key']}, 'intro': intro, 'shelves': shelves, 'n': n,
+                  'about_h': (P.get('about_h') or '').format(**fmt),
+                  'about': [p.format(**fmt) for p in P.get('about', [])]})
     return L
 
 
@@ -221,7 +257,11 @@ def with_footer_links(S, entries, landings):
     for e in entries:
         shelves = ''.join(f'<a class="chip" href="/shop/{S.AISLES[k][2]}/">{_esc(S.AISLES[k][0])}</a>' for k in e['shelves'])
         lists = ''.join(f'<a class="chip" href="{o["path"]}">{_esc(o["h1"])}</a>' for o in old + entries if o['path'] != e['path'])
-        e['extra'] = (f'<section class="wrap"><div class="sechead"><h2>Keep browsing</h2></div>'
+        about = ''
+        if e.get('about'):
+            about = (f'<section class="wrap lp-about"><h2>{_esc(e["about_h"])}</h2>'
+                     + ''.join(f'<p class="intro">{p}</p>' for p in e['about']) + '</section>')
+        e['extra'] = about + (f'<section class="wrap"><div class="sechead"><h2>Keep browsing</h2></div>'
                       f'<p class="intro">Shelves most of these books come from</p><div class="chips">{shelves}<a class="chip" href="/shelves/">Every shelf</a></div>'
                       f'<p class="intro">Other reading lists</p><div class="chips">{lists}</div></section>')
     return entries
