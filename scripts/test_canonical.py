@@ -24,6 +24,11 @@ if not os.path.isdir(os.path.join(out, 'products')):
     sys.exit('dist/ not found: run python3 scripts/build.py first')
 pdir = os.path.join(out, 'products')
 handles = sorted(h for h in os.listdir(pdir) if os.path.exists(os.path.join(pdir, h, 'index.html')))
+# Redirect stubs (PR #31 adds them for sold-out books and removed DVDs) carry <meta http-equiv="refresh"> and a canonical
+# pointing at their replacement page. They are not product pages, so they are skipped here.
+_all = handles
+handles = [h for h in _all if not re.search(r'<meta[^>]*http-equiv=["\']refresh["\']', open(os.path.join(pdir, h, 'index.html'), encoding='utf-8').read(), re.I)]
+n_stubs = len(_all) - len(handles)
 sm = open(os.path.join(out, 'sitemap.xml')).read()
 sm_products = set(re.findall(r'<loc>[^<]*/products/([^/<]+)/</loc>', sm))
 n_shop = 0
@@ -52,7 +57,7 @@ if extra: fail(f'sitemap lists product URLs with no page: {sorted(extra)[:5]}')
 for h in SELF - set(handles):
     print(f'note: canonical_self_handles.json lists {h}, which is not a built product page')
 
-print(f'canonical: {len(handles)} product pages, {n_shop} canonical to namastebookshop.com, {len(SELF & set(handles))} self-canonical exceptions; '
+print(f'canonical: {len(handles)} product pages ({n_stubs} redirect stubs skipped), {n_shop} canonical to namastebookshop.com, {len(SELF & set(handles))} self-canonical exceptions; '
       f'sitemap has {sm.count("<loc>")} URLs, {len(sm_products)} of them products')
 if FAILS:
     print(f'\n{len(FAILS)} FAILURES')
