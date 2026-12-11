@@ -229,6 +229,31 @@ def is_spanish_title(title, tags=()):
     if re.search(r'\b(brujer[ií]a|hechizos?|astrolog[ií]a|ángeles|espiritualidad|meditaci[oó]n)\b', t, re.I): return True
     return False
 
+_BRUJERIA = re.compile(r'\bbrujer[ií]a\b', re.I)
+
+def spanish_for_reviewed_shelf(p):
+    """Language check used by the shelf audit (scripts/test_shelves.py).
+    is_spanish_title treats any title with "brujeria" as Spanish, but brujeria is also an English loanword.
+    When the bookseller filed the book with exactly one valid nb-shelf tag on a non-Spanish shelf, and the
+    only Spanish signal is the word brujeria, trust the reviewed tag. A Spanish tag, a Spanish-edition
+    marker, any accent, or any other Spanish word still counts as Spanish, and an untagged book is unchanged."""
+    title = p.get('title') or ''
+    tags = p.get('tags') or []
+    if not is_spanish_title(title, tags):
+        return False
+    reviewed = reviewed_shelf(p)
+    if not reviewed or reviewed == 'spanish':
+        return True
+    if not _BRUJERIA.search(_norm(title)):
+        return True
+    # Drop only the word brujeria, then look for any remaining Spanish signal: the same Spanish test,
+    # or even one Spanish word or accent outside that word (stricter than the usual two/three-hit thresholds).
+    rest = _BRUJERIA.sub(' ', title)
+    if is_spanish_title(rest, tags):
+        return True
+    t = _norm(rest)
+    return bool(_ES_WORD.search(t) or _ES_ACCENT.search(t))
+
 def off_topic(title):
     """Reserved for titles that are not books. Fiction, memoirs, and physical-health books are shelves, not exclusions.
     Calendars, journals, audio, and DVDs are not decided here."""

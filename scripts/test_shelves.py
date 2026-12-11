@@ -9,7 +9,7 @@ from collections import Counter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path[:0] = [os.path.join(ROOT, 'scripts'), os.path.join(ROOT, 'site')]
 import sitecopy
-from bookcls import book_kind, off_topic, is_spanish_title, split_author, title_parts, _TITLE_RULES, reviewed_shelf, SHELF_KEYS, is_isbn, isbn_of, VERIFIED_SETS
+from bookcls import book_kind, off_topic, is_spanish_title, split_author, title_parts, _TITLE_RULES, reviewed_shelf, SHELF_KEYS, is_isbn, isbn_of, VERIFIED_SETS, spanish_for_reviewed_shelf
 
 RAW = json.load(open(os.path.join(ROOT, 'data', 'all_products.json')))
 FAILS = []
@@ -146,7 +146,7 @@ for p, shelf in kept:
 # language shelf, checked on the full title
 for p, shelf in kept:
     if shelf in ('journals', 'sets'): continue
-    if is_spanish_title(p['title'], p.get('tags') or []) and shelf != 'spanish':
+    if spanish_for_reviewed_shelf(p) and shelf != 'spanish':
         fail(f'Spanish title not on the Spanish shelf: {p["title"][:130]} -> {shelf}')
 
 # publishers used as brand are never the shop or a wholesaler
@@ -195,6 +195,52 @@ if sitecopy.category(_fake(herb, ['nb-shelf:not-a-shelf'])) != 'herbs':
     fail('an unknown nb-shelf value should be ignored')
 if sitecopy.category(_fake('Usted puede sanar su vida', ['nb-shelf:tarot'])) != 'tarot':
     fail('an explicit shelf should beat the Spanish-language rule')
+# Language check: a reviewed nb-shelf tag wins over the word "brujeria" only when the title is otherwise English.
+def _lang_flagged(title, tags):
+    q = _fake(title, tags)
+    shelf = sitecopy.category(q)
+    return spanish_for_reviewed_shelf(q) and shelf != 'spanish', shelf
+
+flagged, shelf = _lang_flagged('Sacred Art of Brujeria: A Path of Healing & Magic by Katrina Rasbold', ['DIVINATION AND WICCA', 'nb-shelf:divination'])
+if flagged or shelf != 'divination':
+    fail(f'Sacred Art of Brujeria with nb-shelf:divination should stay on divination without failing the Spanish check (shelf {shelf}, flagged {flagged})')
+flagged, shelf = _lang_flagged("Modern Art of Brujería A Beginner's Guide to Spellcraft, Medicine Making, and Other Traditions of the Global South By Lou Florez", ['nb-shelf:witchcraft'])
+if flagged or shelf != 'witchcraft':
+    fail('an otherwise English Brujería title with one reviewed shelf should keep that shelf')
+flagged, shelf = _lang_flagged('Sacred Art of Brujeria: A Path of Healing & Magic by Katrina Rasbold', [])
+if shelf != 'spanish':
+    fail('an untagged brujeria title keeps the existing Spanish-language rule')
+for title, tags, why in (
+    ('Las llaves de Hekate: Iniciacion a su brujería moderna by Cyndi Brannen', ['nb-shelf:divination', 'Spanish'], 'a Spanish tag'),
+    ('Las llaves de Hekate: Iniciacion a su brujería moderna by Cyndi Brannen', ['nb-shelf:divination'], 'other Spanish words (las, su)'),
+    ('Brujeria verde: Descubre la magia de las plantas, hierbas, cristales y mas', ['nb-shelf:herbs'], 'other Spanish words (la, magia, las, mas)'),
+    ('Brujería: Descubre la bruja que hay en ti By Juliet Díaz', ['nb-shelf:witchcraft', 'Spanish'], 'a Spanish tag'),
+    ('Sacred Art of Brujeria (Spanish Edition) by Katrina Rasbold', ['nb-shelf:divination'], 'a Spanish-edition marker'),
+    ('Magia y brujería: guía práctica de sanación', ['nb-shelf:witchcraft'], 'Spanish words and accents'),
+    ('Usted puede sanar su vida', ['nb-shelf:tarot'], 'a Spanish title with no brujeria'),
+    ('El secreto de la vida', ['nb-shelf:spirit'], 'a Spanish title with no brujeria'),
+):
+    flagged, shelf = _lang_flagged(title, tags)
+    if not flagged:
+        fail(f'Spanish check should still flag {title!r} with {tags} off the Spanish shelf: {why}')
+# An accent on brujería alone is part of the brujeria word, so an otherwise English title is allowed.
+flagged, shelf = _lang_flagged('Sacred Art of Brujería: A Path of Healing & Magic by Katrina Rasbold', ['nb-shelf:divination'])
+if flagged:
+    fail('an accented brujería should count like brujeria for an otherwise English reviewed title')
+# Without exactly one valid nb-shelf tag there is no reviewed shelf, so a brujeria title still goes to the Spanish shelf.
+for tags in (['nb-shelf:not-a-shelf'], ['nb-shelf:divination', 'nb-shelf:witchcraft']):
+    flagged, shelf = _lang_flagged('Sacred Art of Brujeria: A Path of Healing & Magic by Katrina Rasbold', tags)
+    if shelf != 'spanish':
+        fail(f'{tags} is not a reviewed shelf and should fall back to the Spanish-language rule (shelf {shelf})')
+# Spanish brujeria books reviewed onto the Spanish shelf stay there and are not flagged.
+for title, tags in (
+    ('Brujeria verde: Descubre la magia de las plantas, hierbas, cristales y mas', ['nb-shelf:spanish', 'Spanish']),
+    ('Las llaves de Hekate: Iniciacion a su brujería moderna by Cyndi Brannen', ['nb-shelf:spanish', 'Spanish']),
+):
+    flagged, shelf = _lang_flagged(title, tags)
+    if flagged or shelf != 'spanish':
+        fail(f'{title!r} should stay on the Spanish shelf (shelf {shelf})')
+
 if sitecopy.category(_fake('Flame Tree Pocket Notebook With Assorted Designs', [])) is not None:
     fail('a blank notebook is not a book and stays off the site')
 if sitecopy.category(_fake('Hellboy Seed Of Destruction', ['nb-shelf:spirit'])) != 'spirit':
